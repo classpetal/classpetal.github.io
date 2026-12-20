@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Maker for Teachers - Free Random Student Group Generator | ClassPetal</title>
+<meta name="description" content="Free group maker for teachers: split your class into fair random groups by size or number of groups, project or print the list. No sign-up; names stay in your browser.">
+<!-- After publishing, replace classpetal/classpetal.github.io below with your real GitHub Pages address -->
+<link rel="canonical" href="https://classpetal.github.io/group-maker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassPetal">
+<meta property="og:title" content="Group Maker for Teachers - Free Random Student Group Generator | ClassPetal">
+<meta property="og:description" content="Free group maker for teachers: split your class into fair random groups by size or number of groups, project or print the list. No sign-up; names stay in your browser.">
+<meta property="og:url" content="https://classpetal.github.io/group-maker.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e7c7b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='6' width='42' height='30' rx='7' fill='%230e7c7b'/%3E%3Cpath d='M14 26c4-7 8-7 12 0 3-5 6-5 9 0' stroke='%23ffd95e' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ClassPetal Group Maker", "description": "Random student group generator for teachers.", "url": "https://classpetal.github.io/group-maker.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make groups of a certain size?", "acceptedAnswer": {"@type": "Answer", "text": "Choose 'Students per group', type the size (for example 4), and press Make groups. ClassPetal works out how many groups you need and balances the sizes so no group is much bigger than another."}}, {"@type": "Question", "name": "Can I choose the number of groups instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose 'Number of groups' and type how many teams you want \u2014 handy when you have a fixed number of tables, stations or sets of equipment."}}, {"@type": "Question", "name": "Is the grouping really random?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Names are shuffled using your browser's random number generator each time you press the button. Press again for a completely new mix."}}, {"@type": "Question", "name": "Can I print the groups?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Print groups and only the group cards will print, ready to pin on the wall or keep on your desk."}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html"><svg class="mark" viewBox="0 0 48 48" role="img" aria-label="ClassPetal logo"><rect x="3" y="6" width="42" height="30" rx="7" fill="#0e7c7b"/><rect x="8" y="11" width="32" height="20" rx="4" fill="#123f3e"/><path d="M14 26c4-7 8-7 12 0 3-5 6-5 9 0" stroke="#ffd95e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M17 42l7-6 7 6" stroke="#e4572e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Class<em>Petal</em></span></a>
+<nav class="main" aria-label="Main"><a href="classroom-timer.html">Classroom Timer</a><a href="random-name-picker.html">Random Name Picker</a><a href="group-maker.html" aria-current="page">Group Maker</a><a href="name-tracing-generator.html">Name Tracing Generator</a><a href="bingo-card-generator.html">Bingo Card Generator</a><a href="certificate-maker.html">Certificate Maker</a></nav></div></header>
+<main>
+<div class="tool-hero wrap"><h1>Group Maker for Teachers — random student groups in seconds</h1><p>Paste your class list, choose group size or number of groups, and get fair random teams instantly. Print the list or project it so students can find their group fast.</p><div class="badges"><span class="badge"><b>Free</b> forever</span><span class="badge"><b>No sign-up</b></span><span class="badge">Names stay <b>in your browser</b></span><span class="badge">Projector friendly</span></div></div>
+<section class="wrap"><div class="stage" id="stage">
+<div class="form-grid no-print">
+<div><label for="names">Class list (one name per line)</label>
+<textarea id="names" placeholder="Amelia&#10;Ben&#10;Chloe&#10;Dev&#10;Ella&#10;Finn"></textarea>
+<p class="hint">If you already saved a list in the <a href="random-name-picker.html">name picker</a>, it appears here automatically.</p></div>
+<div>
+<label>How should groups be made?</label>
+<label class="switch" style="display:flex;margin:8px 0"><input type="radio" name="mode" value="size" checked> Students per group</label>
+<label class="switch" style="display:flex;margin:8px 0"><input type="radio" name="mode" value="count"> Number of groups</label>
+<label for="value">Number</label>
+<input type="number" id="value" min="1" max="60" value="4">
+<div class="controls" style="justify-content:flex-start">
+<button id="makeBtn">Make groups</button>
+<button class="secondary" id="printBtn">Print groups</button>
+<button class="secondary" data-fullscreen="#stage">Full screen</button>
+</div>
+<label for="apart">Keep apart (optional, one pair per line)</label>
+<textarea id="apart" style="min-height:64px" placeholder="Ben, Dev&#10;Chloe and Ella"></textarea>
+<label class="switch" style="margin-top:10px"><input type="checkbox" id="roles"> Give group roles (leader, reader, recorder...)</label>
+<p class="hint" id="status"></p>
+</div></div>
+<div class="groups" id="groups"></div>
+</div></section>
+<!-- AdSense placeholder: paste ONE ad unit here later. Keep ads away from tool controls and never inside the projector/full-screen view. -->
+<div class="ad-slot no-print" aria-hidden="true">Advertisement space (kept away from the tools, so lessons are never interrupted)</div>
+<section class="block wrap"><h2>Random groups, happier classrooms</h2>
+<p>Letting students always choose their own partners leaves someone out and keeps friendship groups in a rut. Random groups mix abilities and personalities, build social skills, and — because the computer chose — end arguments about fairness. Group sizes are balanced automatically, so you will never get one group of six and another of two.</p>
+<div class="cols">
+<div class="mini"><h3>Science investigations</h3><p>Groups of four share equipment well: one reader, one measurer, one recorder, one reporter.</p></div>
+<div class="mini"><h3>Reading circles</h3><p>Make five or six groups for guided reading rotations, then reshuffle next week for fresh discussion partners.</p></div>
+<div class="mini"><h3>PE and games</h3><p>Two big teams in one click, or small groups for station activities. Project the list so everyone moves quickly.</p></div>
+</div>
+<p>Pick a reporter from each group with the <a href="random-name-picker.html">random name picker</a>, and keep group work on track with the <a href="classroom-timer.html">classroom timer</a>.</p></section>
+<section class="block wrap faq"><h2>Frequently asked questions</h2><details><summary>How do I make groups of a certain size?</summary><p>Choose 'Students per group', type the size (for example 4), and press Make groups. ClassPetal works out how many groups you need and balances the sizes so no group is much bigger than another.</p></details><details><summary>Can I choose the number of groups instead?</summary><p>Yes. Choose 'Number of groups' and type how many teams you want — handy when you have a fixed number of tables, stations or sets of equipment.</p></details><details><summary>Is the grouping really random?</summary><p>Yes. Names are shuffled using your browser's random number generator each time you press the button. Press again for a completely new mix.</p></details><details><summary>Can I print the groups?</summary><p>Yes. Press Print groups and only the group cards will print, ready to pin on the wall or keep on your desk.</p></details></section>
+<section class="block wrap"><h2>More free tools for your classroom</h2><div class="grid"><a class="tool-card" href="classroom-timer.html"><span class="icon ic-teal"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">⏱</text></svg></span><h3>Classroom Timer</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a><a class="tool-card" href="random-name-picker.html"><span class="icon ic-coral"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">🎲</text></svg></span><h3>Random Name Picker</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a><a class="tool-card" href="name-tracing-generator.html"><span class="icon ic-sun"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">✏️</text></svg></span><h3>Name Tracing Generator</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a><a class="tool-card" href="bingo-card-generator.html"><span class="icon ic-grape"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">🎱</text></svg></span><h3>Bingo Card Generator</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a><a class="tool-card" href="certificate-maker.html"><span class="icon ic-pink"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">🏆</text></svg></span><h3>Certificate Maker</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a></div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap"><div class="cols">
+<div><h3>ClassPetal</h3><p>Free classroom tools and printable generators for teachers. No sign-up, no uploads — your class list never leaves your browser.</p></div>
+<div><h3>Classroom tools</h3><ul><li><a href="classroom-timer.html">Classroom Timer</a></li><li><a href="random-name-picker.html">Random Name Picker</a></li><li><a href="group-maker.html">Group Maker</a></li><li><a href="name-tracing-generator.html">Name Tracing Generator</a></li><li><a href="bingo-card-generator.html">Bingo Card Generator</a></li><li><a href="certificate-maker.html">Certificate Maker</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="about.html">About us</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+</div><p class="foot-note">© <span id="year">2026</span> ClassPetal. Made to save teachers time. Student names you type are stored only in your own browser (localStorage) and are never sent to us.</p></div></footer>
+<script src="assets/logic.js" defer></script>
+<script src="assets/common.js" defer></script>
+<script src="assets/group-maker.js" defer></script>
+</body>
+</html>

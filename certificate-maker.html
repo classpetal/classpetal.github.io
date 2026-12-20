@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate Maker for Students - Free Printable Award Certificates | ClassPetal</title>
+<meta name="description" content="Free certificate maker for teachers: print award certificates for star students and the whole class, with three cheerful designs and no watermark. No sign-up needed.">
+<!-- After publishing, replace classpetal/classpetal.github.io below with your real GitHub Pages address -->
+<link rel="canonical" href="https://classpetal.github.io/certificate-maker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassPetal">
+<meta property="og:title" content="Certificate Maker for Students - Free Printable Award Certificates | ClassPetal">
+<meta property="og:description" content="Free certificate maker for teachers: print award certificates for star students and the whole class, with three cheerful designs and no watermark. No sign-up needed.">
+<meta property="og:url" content="https://classpetal.github.io/certificate-maker.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e7c7b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='6' width='42' height='30' rx='7' fill='%230e7c7b'/%3E%3Cpath d='M14 26c4-7 8-7 12 0 3-5 6-5 9 0' stroke='%23ffd95e' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ClassPetal Certificate Maker", "description": "Printable student award certificates.", "url": "https://classpetal.github.io/certificate-maker.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I print certificates for the whole class at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type one student name per line and ClassPetal creates a certificate for each child with the same award wording, ready to print as a set."}}, {"@type": "Question", "name": "What should I write on a student certificate?", "acceptedAnswer": {"@type": "Answer", "text": "Keep it specific: 'for helping new students feel welcome' means more than 'for being good'. Name the behaviour you want to see again, and date it so families can keep it as a record."}}, {"@type": "Question", "name": "Which paper should I print on?", "acceptedAnswer": {"@type": "Answer", "text": "Ordinary A4 or Letter paper works well; slightly thicker paper or card feels more special. Landscape orientation fits the design best \u2014 your printer dialog will offer it."}}, {"@type": "Question", "name": "Is there a watermark on the certificates?", "acceptedAnswer": {"@type": "Answer", "text": "No. Certificates print clean, with no ClassPetal watermark and no sign-up required."}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html"><svg class="mark" viewBox="0 0 48 48" role="img" aria-label="ClassPetal logo"><rect x="3" y="6" width="42" height="30" rx="7" fill="#0e7c7b"/><rect x="8" y="11" width="32" height="20" rx="4" fill="#123f3e"/><path d="M14 26c4-7 8-7 12 0 3-5 6-5 9 0" stroke="#ffd95e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M17 42l7-6 7 6" stroke="#e4572e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Class<em>Petal</em></span></a>
+<nav class="main" aria-label="Main"><a href="classroom-timer.html">Classroom Timer</a><a href="random-name-picker.html">Random Name Picker</a><a href="group-maker.html">Group Maker</a><a href="name-tracing-generator.html">Name Tracing Generator</a><a href="bingo-card-generator.html">Bingo Card Generator</a><a href="certificate-maker.html" aria-current="page">Certificate Maker</a></nav></div></header>
+<main>
+<div class="tool-hero wrap"><h1>Certificate Maker for Students — free printable awards</h1><p>Create cheerful award certificates for star students, reading champions and kind helpers. Type the names, choose a design, print the whole class set — no watermark.</p><div class="badges"><span class="badge"><b>Free</b> forever</span><span class="badge"><b>No sign-up</b></span><span class="badge">Names stay <b>in your browser</b></span><span class="badge">Projector friendly</span></div></div>
+<section class="wrap"><div class="stage">
+<div class="form-grid no-print">
+<div><label for="certNames">Student names (one per line)</label>
+<textarea id="certNames" placeholder="Amelia&#10;Ben&#10;Chloe"></textarea></div>
+<div>
+<label for="certPreset">Award preset</label>
+<select id="certPreset">
+<option value="">Choose a preset (or type your own below)</option>
+<option value="Star of the Week|for shining brightly in everything this week">Star of the Week</option>
+<option value="Reading Champion|for wonderful reading and a love of books">Reading Champion</option>
+<option value="Kindness Award|for being a kind and caring friend to everyone">Kindness Award</option>
+<option value="Maths Wizard|for brilliant problem solving and never giving up">Maths Wizard</option>
+<option value="Perfect Attendance|for coming to school every single day this term">Perfect Attendance</option>
+<option value="Super Helper|for always being ready to help in our classroom">Super Helper</option>
+</select>
+<label for="certAward">Award title</label>
+<input type="text" id="certAward" value="Star Student">
+<label for="certReason">Reason</label>
+<input type="text" id="certReason" value="for wonderful work and a brilliant attitude in class">
+<label for="certTeacher">Teacher name (optional)</label>
+<input type="text" id="certTeacher" placeholder="Ms. Rivera">
+<label for="certDate">Date</label>
+<input type="date" id="certDate">
+<label for="certTheme">Design</label>
+<select id="certTheme"><option value="">Golden stars</option><option value="theme-sky">Sky blue</option><option value="theme-grape">Grape purple</option></select>
+<div class="controls" style="justify-content:flex-start">
+<button id="certBtn">Make certificates</button>
+<button class="secondary" data-print>Print certificates</button>
+</div><p class="hint" id="certStatus"></p></div>
+</div>
+<div id="certOut"></div>
+</div></section>
+<!-- AdSense placeholder: paste ONE ad unit here later. Keep ads away from tool controls and never inside the projector/full-screen view. -->
+<div class="ad-slot no-print" aria-hidden="true">Advertisement space (kept away from the tools, so lessons are never interrupted)</div>
+<section class="block wrap"><h2>Small certificates, big motivation</h2>
+<p>Children keep certificates on bedroom walls for years. A named award tells a child exactly what they did well — and tells the rest of the class what to aim for. Specific praise ('for never giving up on tricky maths') builds more confidence than generic praise, and a printed certificate makes it feel official.</p>
+<div class="cols">
+<div class="mini"><h3>Weekly awards</h3><p>Star of the week, kindest helper, reading champion, maths wizard — rotate categories so different strengths get noticed.</p></div>
+<div class="mini"><h3>End of term</h3><p>Print a certificate for every child celebrating their personal achievement. Whole-class sets take one minute here.</p></div>
+<div class="mini"><h3>Choose fairly</h3><p>For lucky-dip awards, let the <a href="random-name-picker.html">random name picker</a> choose — nobody can argue with the computer.</p></div>
+</div></section>
+<section class="block wrap faq"><h2>Frequently asked questions</h2><details><summary>Can I print certificates for the whole class at once?</summary><p>Yes. Type one student name per line and ClassPetal creates a certificate for each child with the same award wording, ready to print as a set.</p></details><details><summary>What should I write on a student certificate?</summary><p>Keep it specific: 'for helping new students feel welcome' means more than 'for being good'. Name the behaviour you want to see again, and date it so families can keep it as a record.</p></details><details><summary>Which paper should I print on?</summary><p>Ordinary A4 or Letter paper works well; slightly thicker paper or card feels more special. Landscape orientation fits the design best — your printer dialog will offer it.</p></details><details><summary>Is there a watermark on the certificates?</summary><p>No. Certificates print clean, with no ClassPetal watermark and no sign-up required.</p></details></section>
+<section class="block wrap"><h2>More free tools for your classroom</h2><div class="grid"><a class="tool-card" href="classroom-timer.html"><span class="icon ic-teal"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">⏱</text></svg></span><h3>Classroom Timer</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a><a class="tool-card" href="random-name-picker.html"><span class="icon ic-coral"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">🎲</text></svg></span><h3>Random Name Picker</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a><a class="tool-card" href="group-maker.html"><span class="icon ic-sky"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">👥</text></svg></span><h3>Group Maker</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a><a class="tool-card" href="name-tracing-generator.html"><span class="icon ic-sun"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">✏️</text></svg></span><h3>Name Tracing Generator</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a><a class="tool-card" href="bingo-card-generator.html"><span class="icon ic-grape"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" font-size="26" text-anchor="middle">🎱</text></svg></span><h3>Bingo Card Generator</h3><p>Free, no sign-up, works on your projector.</p><p class="go">Open tool →</p></a></div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap"><div class="cols">
+<div><h3>ClassPetal</h3><p>Free classroom tools and printable generators for teachers. No sign-up, no uploads — your class list never leaves your browser.</p></div>
+<div><h3>Classroom tools</h3><ul><li><a href="classroom-timer.html">Classroom Timer</a></li><li><a href="random-name-picker.html">Random Name Picker</a></li><li><a href="group-maker.html">Group Maker</a></li><li><a href="name-tracing-generator.html">Name Tracing Generator</a></li><li><a href="bingo-card-generator.html">Bingo Card Generator</a></li><li><a href="certificate-maker.html">Certificate Maker</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="about.html">About us</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+</div><p class="foot-note">© <span id="year">2026</span> ClassPetal. Made to save teachers time. Student names you type are stored only in your own browser (localStorage) and are never sent to us.</p></div></footer>
+<script src="assets/logic.js" defer></script>
+<script src="assets/common.js" defer></script>
+<script src="assets/printables.js" defer></script>
+</body>
+</html>

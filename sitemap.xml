@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace classpetal/classpetal.github.io with your real GitHub Pages address -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://classpetal.github.io/index.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/classroom-timer.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/random-name-picker.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/group-maker.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/name-tracing-generator.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/bingo-card-generator.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/certificate-maker.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/about.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/privacy.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/terms.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://classpetal.github.io/contact.html</loc><changefreq>monthly</changefreq></url>
+</urlset>

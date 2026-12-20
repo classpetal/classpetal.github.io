@@ -1,0 +1,6 @@
+# ClassPetal robots.txt
+User-agent: *
+Allow: /
+
+# After publishing, replace the address below with your real sitemap URL:
+Sitemap: https://classpetal.github.io/sitemap.xml
