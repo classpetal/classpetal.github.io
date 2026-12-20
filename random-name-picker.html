@@ -31,14 +31,14 @@
 <nav class="main" aria-label="Main"><a href="classroom-timer.html">Classroom Timer</a><a href="random-name-picker.html" aria-current="page">Random Name Picker</a><a href="group-maker.html">Group Maker</a><a href="name-tracing-generator.html">Name Tracing Generator</a><a href="bingo-card-generator.html">Bingo Card Generator</a><a href="certificate-maker.html">Certificate Maker</a></nav></div></header>
 <main>
 <div class="tool-hero wrap"><h1>Random Name Picker for Classroom — fair, no repeats</h1><p>Paste your class list once and pick a student at random, fairly. No-repeat mode means everyone gets a turn before anyone is picked twice. Your list is saved only in your browser — never uploaded.</p><div class="badges"><span class="badge"><b>Free</b> forever</span><span class="badge"><b>No sign-up</b></span><span class="badge">Names stay <b>in your browser</b></span><span class="badge">Projector friendly</span></div></div>
-<section class="wrap"><div class="stage" id="stage">
+<section class="wrap"><div class="stage" id="stage"><div class="esc-hint">Press <b>Esc</b> to exit full screen</div>
 <div class="picked-name" id="picked" aria-live="polite">Who's next?</div>
 <p class="timer-status" id="status" aria-live="polite"></p>
 <div class="controls no-print">
 <button id="pickBtn" style="font-size:1.2rem;padding:14px 34px">Pick a name</button>
 <button class="secondary" id="undoBtn" disabled>Undo last pick</button>
 <button class="secondary" id="resetRound">New round</button>
-<button class="secondary" data-fullscreen="#stage">Full screen</button> <span class="esc-note">Press <b>Esc</b> to exit full screen</span>
+<button class="secondary" data-fullscreen="#stage">Full screen</button>
 <label class="switch"><input type="checkbox" id="noRepeat" checked> No repeats until everyone has had a turn</label>
 </div>
 <div class="roster" id="roster" aria-label="Class list"></div>

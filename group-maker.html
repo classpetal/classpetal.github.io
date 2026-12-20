@@ -31,7 +31,7 @@
 <nav class="main" aria-label="Main"><a href="classroom-timer.html">Classroom Timer</a><a href="random-name-picker.html">Random Name Picker</a><a href="group-maker.html" aria-current="page">Group Maker</a><a href="name-tracing-generator.html">Name Tracing Generator</a><a href="bingo-card-generator.html">Bingo Card Generator</a><a href="certificate-maker.html">Certificate Maker</a></nav></div></header>
 <main>
 <div class="tool-hero wrap"><h1>Group Maker for Teachers — random student groups in seconds</h1><p>Paste your class list, choose group size or number of groups, and get fair random teams instantly. Print the list or project it so students can find their group fast.</p><div class="badges"><span class="badge"><b>Free</b> forever</span><span class="badge"><b>No sign-up</b></span><span class="badge">Names stay <b>in your browser</b></span><span class="badge">Projector friendly</span></div></div>
-<section class="wrap"><div class="stage" id="stage">
+<section class="wrap"><div class="stage" id="stage"><div class="esc-hint">Press <b>Esc</b> to exit full screen</div>
 <div class="form-grid no-print">
 <div><label for="names">Class list (one name per line)</label>
 <textarea id="names" placeholder="Amelia&#10;Ben&#10;Chloe&#10;Dev&#10;Ella&#10;Finn"></textarea>
@@ -46,7 +46,7 @@
 <button id="makeBtn">Make groups</button>
 <button class="secondary" id="printBtn">Print groups</button>
 <button class="secondary" id="copyBtn">Copy groups</button>
-<button class="secondary" data-fullscreen="#stage">Full screen</button> <span class="esc-note">Press <b>Esc</b> to exit full screen</span>
+<button class="secondary" data-fullscreen="#stage">Full screen</button>
 </div>
 <label for="apart">Keep apart (optional, one pair per line)</label>
 <textarea id="apart" style="min-height:64px" placeholder="Ben, Dev&#10;Chloe and Ella"></textarea>
