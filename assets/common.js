@@ -27,6 +27,17 @@
       CP.fullscreen(document.querySelector(btn.getAttribute("data-fullscreen")));
     });
   });
+  document.querySelectorAll(".nav-drop-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var drop = btn.parentElement, open = drop.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll(".nav-drop.open").forEach(function (d) {
+      if (!d.contains(e.target)) d.classList.remove("open");
+    });
+  });
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
