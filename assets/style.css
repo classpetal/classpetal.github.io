@@ -227,3 +227,5 @@ button.secondary,.btn.secondary,button.warn{box-shadow:0 4px 0 rgba(31,42,68,.15
 @media (max-width:760px){.tool-hero h1{white-space:normal;font-size:1.55rem}}
 
 .stage:fullscreen>*:first-child{margin-top:auto}.stage:fullscreen>*:last-child{margin-bottom:auto}
+
+.esc-note{font-size:.85rem;color:var(--muted)}
