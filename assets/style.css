@@ -57,7 +57,7 @@ section.block h2{font-size:1.9rem;letter-spacing:-.5px;margin:0 0 14px}
 /* ad placeholder (no real ad code yet) */
 /* tool pages */
 .tool-hero{padding:38px 0 6px;text-align:center}
-.tool-hero h1{font-size:clamp(1.45rem,3vw,2.05rem);margin:.1em 0 .3em;letter-spacing:-.8px}
+.tool-hero h1{font-size:clamp(1.35rem,2.9vw,2rem);margin:.1em 0 .3em;letter-spacing:-.8px;white-space:nowrap}
 .tool-hero p{color:var(--muted);font-size:1.13rem;max-width:760px;margin:0 auto}
 .stage{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
   padding:28px;margin:26px 0;text-align:center}
@@ -223,3 +223,5 @@ button.secondary,.btn.secondary,button.warn{box-shadow:0 4px 0 rgba(31,42,68,.15
   .picked-name{font-size:clamp(2.4rem,13vw,4rem)}
   .trace-line{font-size:1.9rem}
 }
+
+@media (max-width:760px){.tool-hero h1{white-space:normal;font-size:1.55rem}}
