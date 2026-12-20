@@ -29,21 +29,24 @@
 <main>
 <div class="tool-hero wrap"><h1>Random Name Picker for Classroom — fair, no repeats</h1><p>Paste your class list once and pick a student at random, fairly. No-repeat mode means everyone gets a turn before anyone is picked twice. Your list is saved only in your browser — never uploaded.</p><div class="badges"><span class="badge"><b>Free</b> forever</span><span class="badge"><b>No sign-up</b></span><span class="badge">Names stay <b>in your browser</b></span><span class="badge">Projector friendly</span></div></div>
 <section class="wrap"><div class="stage" id="stage">
-<div class="picked-name" id="picked">Who's next?</div>
-<p class="timer-status" id="status"></p>
+<div class="picked-name" id="picked" aria-live="polite">Who's next?</div>
+<p class="timer-status" id="status" aria-live="polite"></p>
 <div class="controls no-print">
 <button id="pickBtn" style="font-size:1.2rem;padding:14px 34px">Pick a name</button>
+<button class="secondary" id="undoBtn" disabled>Undo last pick</button>
 <button class="secondary" id="resetRound">New round</button>
 <button class="secondary" data-fullscreen="#stage">Full screen</button>
 <label class="switch"><input type="checkbox" id="noRepeat" checked> No repeats until everyone has had a turn</label>
 </div>
 <div class="roster" id="roster" aria-label="Class list"></div>
+<div class="no-print" id="historyWrap" hidden><h3 style="margin:6px 0">Picked this round</h3><div class="roster" id="history"></div></div>
 <div class="no-print" style="max-width:560px;margin:0 auto;text-align:left">
 <label for="names">Your class list (one name per line)</label>
 <textarea id="names" placeholder="Amelia&#10;Ben&#10;Chloe&#10;Dev&#10;Ella"></textarea>
 <div class="controls" style="justify-content:flex-start">
 <button class="secondary" id="exportBtn" type="button">Export list</button>
 <label class="btn secondary" style="cursor:pointer">Import list<input type="file" id="importFile" accept=".txt" hidden></label>
+<button class="secondary" id="sampleBtn" type="button">Try a sample class</button>
 <button class="warn" id="clearBtn" type="button">Clear saved list</button>
 </div>
 <p class="hint">Saved automatically in this browser only — unlimited lists, free, no account. The same list is shared with the group maker, tracing sheets and certificates, so you type it once. On a shared school computer, use Clear when you finish. Click × next to a name to mark a student absent. Press the <b>space bar</b> to pick.</p>

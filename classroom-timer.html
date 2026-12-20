@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ClassPetal Classroom Timer", "description": "Free visual countdown timer for teachers.", "url": "https://classpetal.github.io/classroom-timer.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ClassPetal Classroom Timer", "description": "Free visual countdown, count-up and stopwatch timer with traffic-light signal for teachers.", "url": "https://classpetal.github.io/classroom-timer.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I use this classroom timer on my projector?", "acceptedAnswer": {"@type": "Answer", "text": "Choose a preset or type your own minutes, press Start, then press the Full screen button. The countdown fills the screen so every student can see how much time is left. Press Esc to leave full screen."}}, {"@type": "Question", "name": "Can I turn the timer sound off?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tick 'Mute the end-of-time chime' before you start. The timer still shows a clear 'Time's up!' message on screen."}}, {"@type": "Question", "name": "What is a visual timer good for in class?", "acceptedAnswer": {"@type": "Answer", "text": "Visual countdowns help young children understand time passing during transitions, tidy-up, tests, reading time and 'finish in five minutes' tasks. Seeing the ring shrink is calmer than repeated verbal warnings."}}, {"@type": "Question", "name": "Does the timer keep working if I switch tabs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The timer is based on the clock, not on counting seconds, so it stays accurate even if you open another tab. Keep the sound on if you want the chime."}}]}</script>
 </head>
 <body>
@@ -34,7 +34,13 @@
 <circle class="track" cx="170" cy="170" r="150"></circle>
 <circle class="bar" id="bar" cx="170" cy="170" r="150"></circle></svg>
 <div class="timer-time" id="time" aria-live="off">5:00</div></div>
-<p class="timer-status" id="status">Ready when you are.</p>
+<div class="traffic" id="traffic" role="img" aria-label="Time signal: plenty of time"><span class="tl red"></span><span class="tl amber"></span><span class="tl green on"></span></div>
+<p class="timer-status" id="status" aria-live="polite">Ready when you are.</p>
+<div class="controls no-print" role="group" aria-label="Timer mode">
+<button class="chip" data-mode="countdown" aria-pressed="true">Countdown</button>
+<button class="chip" data-mode="countup" aria-pressed="false">Count up</button>
+<button class="chip" data-mode="stopwatch" aria-pressed="false">Stopwatch</button>
+</div>
 <div class="controls no-print">
 <button class="chip" data-min="1">1 min</button><button class="chip" data-min="2">2 min</button>
 <button class="chip" data-min="5">5 min</button><button class="chip" data-min="10">10 min</button>
@@ -43,16 +49,19 @@
 <div class="controls no-print">
 <button id="startBtn">Start</button>
 <button class="secondary" id="plusBtn">+1 minute</button>
+<button class="secondary" id="plus30Btn">+30 seconds</button>
 <button class="secondary" id="resetBtn">Reset</button>
 <button class="secondary" data-fullscreen="#stage">Full screen</button>
 <label class="switch"><input type="checkbox" id="mute"> Mute chime</label>
+<label class="switch"><input type="checkbox" id="hideNumbers"> Hide numbers</label>
+<label style="margin:0">Sound <select id="soundChoice" style="width:auto;display:inline-block"><option value="chime">Gentle chime</option><option value="bell">School bell</option><option value="soft">Soft pop</option></select></label>
 </div>
 <div class="controls no-print">
 <label style="margin:0">Custom: <input type="number" id="customMin" min="0" max="180" value="7" style="width:90px;display:inline-block"> min
 <input type="number" id="customSec" min="0" max="59" value="0" style="width:80px;display:inline-block"> sec</label>
 <button class="secondary" id="customBtn">Set custom time</button>
 </div>
-<p class="hint no-print">Tip: press the <b>space bar</b> to start and pause without touching the mouse.</p>
+<p class="hint no-print">Tip: press <b>space</b> to start/pause, <b>R</b> to reset and <b>F</b> for full screen — perfect with a presentation clicker. The traffic light turns amber in the last quarter and red in the last 10 seconds, so children can see time passing even with numbers hidden.</p>
 </div></section>
 <!-- AdSense placeholder: paste ONE ad unit here later. Keep ads away from tool controls and never inside the projector/full-screen view. -->
 <div class="ad-slot no-print" aria-hidden="true">Advertisement space (kept away from the tools, so lessons are never interrupted)</div>

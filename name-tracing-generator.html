@@ -34,10 +34,15 @@
 <textarea id="traceNames" placeholder="Amelia&#10;Ben&#10;Chloe"></textarea></div>
 <div><label for="traceRows">Tracing lines per sheet</label>
 <select id="traceRows"><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+<label for="traceStyle">Letter style</label>
+<select id="traceStyle"><option value="dotted">Dotted letters</option><option value="dashed">Dashed letters</option><option value="fade">Fading letters (gets lighter)</option><option value="cursive">Cursive-style letters</option></select>
+<label for="traceCase">Letter case</label>
+<select id="traceCase"><option value="asis">As typed</option><option value="title">Capital first letter</option><option value="upper">ALL CAPITALS</option><option value="lower">all lowercase</option></select>
+<label class="switch" style="margin-top:10px"><input type="checkbox" id="traceStart" checked> Show a start dot on each line</label>
 <div class="controls" style="justify-content:flex-start">
 <button id="traceBtn">Make worksheets</button>
 <button class="secondary" data-print>Print worksheets</button>
-</div><p class="hint" id="traceStatus"></p></div>
+</div><p class="hint" id="traceStatus" aria-live="polite"></p></div>
 </div>
 <div id="traceOut"></div>
 </div></section>

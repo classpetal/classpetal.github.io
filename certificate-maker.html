@@ -42,6 +42,11 @@
 <option value="Maths Wizard|for brilliant problem solving and never giving up">Maths Wizard</option>
 <option value="Perfect Attendance|for coming to school every single day this term">Perfect Attendance</option>
 <option value="Super Helper|for always being ready to help in our classroom">Super Helper</option>
+<option value="Writing Star|for imaginative stories and beautiful handwriting">Writing Star</option>
+<option value="Science Explorer|for curious questions and careful experiments">Science Explorer</option>
+<option value="Great Teamwork|for working brilliantly with others">Great Teamwork</option>
+<option value="Most Improved|for fantastic progress this term — keep it up!">Most Improved</option>
+<option value="End of Year Award|for a wonderful year of learning and growing">End of Year Award</option>
 </select>
 <label for="certAward">Award title</label>
 <input type="text" id="certAward" value="Star Student">
@@ -49,14 +54,18 @@
 <input type="text" id="certReason" value="for wonderful work and a brilliant attitude in class">
 <label for="certTeacher">Teacher name (optional)</label>
 <input type="text" id="certTeacher" placeholder="Ms. Rivera">
+<label for="certSchool">School name (optional)</label>
+<input type="text" id="certSchool" placeholder="Sunshine Primary School">
 <label for="certDate">Date</label>
 <input type="date" id="certDate">
 <label for="certTheme">Design</label>
-<select id="certTheme"><option value="">Golden stars</option><option value="theme-sky">Sky blue</option><option value="theme-grape">Grape purple</option></select>
+<select id="certTheme"><option value="">Golden stars</option><option value="theme-sky">Sky blue</option><option value="theme-grape">Grape purple</option><option value="theme-mint">Mint green</option><option value="theme-coral">Coral celebration</option><option value="theme-rainbow">Rainbow party</option></select>
+<label for="certOrient">Page direction</label>
+<select id="certOrient"><option value="landscape">Landscape (wide)</option><option value="portrait">Portrait (tall)</option></select>
 <div class="controls" style="justify-content:flex-start">
 <button id="certBtn">Make certificates</button>
 <button class="secondary" data-print>Print certificates</button>
-</div><p class="hint" id="certStatus"></p></div>
+</div><p class="hint" id="certStatus" aria-live="polite"></p></div>
 </div>
 <div id="certOut"></div>
 </div></section>

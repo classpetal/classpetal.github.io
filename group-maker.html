@@ -42,12 +42,18 @@
 <div class="controls" style="justify-content:flex-start">
 <button id="makeBtn">Make groups</button>
 <button class="secondary" id="printBtn">Print groups</button>
+<button class="secondary" id="copyBtn">Copy groups</button>
 <button class="secondary" data-fullscreen="#stage">Full screen</button>
 </div>
 <label for="apart">Keep apart (optional, one pair per line)</label>
 <textarea id="apart" style="min-height:64px" placeholder="Ben, Dev&#10;Chloe and Ella"></textarea>
+<label for="together">Keep together (optional, one pair per line)</label>
+<textarea id="together" style="min-height:64px" placeholder="Amelia, Grace&#10;Finn and Jack"></textarea>
+<label for="groupNames">Group names</label>
+<select id="groupNames"><option value="number">Group 1, Group 2...</option><option value="colours">Colours (Red, Blue...)</option><option value="animals">Animals (Lions, Owls...)</option><option value="planets">Planets (Mercury, Venus...)</option></select>
+<label class="switch" style="margin-top:10px"><input type="checkbox" id="excludeAbsent"> Exclude students marked absent in the name picker</label>
 <label class="switch" style="margin-top:10px"><input type="checkbox" id="roles"> Give group roles (leader, reader, recorder...)</label>
-<p class="hint" id="status"></p>
+<p class="hint" id="status" aria-live="polite"></p>
 </div></div>
 <div class="groups" id="groups"></div>
 </div></section>
