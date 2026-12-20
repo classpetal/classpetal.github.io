@@ -61,7 +61,7 @@ section.block h2{font-size:1.9rem;letter-spacing:-.5px;margin:0 0 14px}
 .tool-hero p{color:var(--muted);font-size:1.13rem;max-width:760px;margin:0 auto}
 .stage{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
   padding:28px;margin:26px 0;text-align:center}
-.stage:fullscreen{border:none;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:#fff}
+.stage:fullscreen{border:none;border-radius:0;display:flex;flex-direction:column;justify-content:flex-start;background:#fff;overflow-y:auto;height:100%;padding:28px 20px;box-sizing:border-box}
 .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
 button,.btn{font:inherit;font-weight:800;cursor:pointer;border-radius:999px;border:2px solid var(--teal);
   background:var(--teal);color:#fff;padding:11px 22px;text-decoration:none;display:inline-block}
@@ -169,7 +169,7 @@ button:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 rgba(10,94
 button:active,.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(10,94,93,.35)}
 button.secondary,.btn.secondary,button.warn{box-shadow:0 4px 0 rgba(31,42,68,.15)}
 .stage{background:linear-gradient(180deg,#ffffff,#fffdf6);border-radius:26px}
-.stage:fullscreen{background:radial-gradient(circle at 50% 0%,#fff6da,#ffffff 62%)}
+.stage:fullscreen{background:radial-gradient(circle at 50% 0%,#fff6da,#ffffff 62%);overflow-y:auto}
 .picked-name{background:linear-gradient(92deg,var(--coral),var(--pink),var(--grape));-webkit-background-clip:text;background-clip:text;color:transparent}
 .timer-time{color:var(--ink)}
 .badge{box-shadow:0 3px 10px rgba(31,42,68,.07)}
@@ -225,3 +225,5 @@ button.secondary,.btn.secondary,button.warn{box-shadow:0 4px 0 rgba(31,42,68,.15
 }
 
 @media (max-width:760px){.tool-hero h1{white-space:normal;font-size:1.55rem}}
+
+.stage:fullscreen>*:first-child{margin-top:auto}.stage:fullscreen>*:last-child{margin-bottom:auto}
