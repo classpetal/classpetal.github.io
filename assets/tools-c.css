@@ -18,7 +18,7 @@
    sheet/page instead of overflowing and clipping the last stars. */
 .rc-table{width:100%;border-collapse:collapse;margin:12px 0 4px;background:#fff;table-layout:fixed}
 .rc-table th,.rc-table td{border:2px solid var(--line);padding:8px 6px;text-align:center;font-size:1.05rem;overflow-wrap:anywhere}
-.rc-table th{background:#fdf0d0;font-weight:800;padding:6px 2px}
+.rc-table th{background:#efe9ff;font-weight:800;padding:6px 2px}
 .rc-table td.rc-who{text-align:left;font-weight:800;width:20%;padding-left:12px}
 .rc-table td.rc-box{font-size:1.35rem;color:#e8cf7e;height:52px;padding:6px 2px}
 .rc-reward{margin:16px auto 2px;font-size:1.05rem;color:var(--muted);overflow-wrap:anywhere}
@@ -34,9 +34,9 @@
 .rc-theme-mint .rc-table th{background:#e2f4e8}
 .rc-theme-coral{border-color:var(--coral)}.rc-theme-coral .rc-name{color:#c24a24}
 .rc-theme-coral .rc-stars .rc-cell{border-color:#f6cdbd;color:#f0a98c}
-.rc-theme-coral .rc-table th{background:#fde4da}
+.rc-theme-coral .rc-table th{background:#ffedd5}
 .rc-theme-rainbow{border:6px solid transparent;
-  background:linear-gradient(#fffef8,#fffef8) padding-box,linear-gradient(90deg,#e4572e,#f2b705,#2e9e5b,#2d9cdb,#7b5ea7) border-box}
+  background:linear-gradient(#fffef8,#fffef8) padding-box,linear-gradient(90deg,#ea7a0a,#f59e0b,#2e9e5b,#2d9cdb,#8b5cf6) border-box}
 .rc-theme-rainbow .rc-name{color:var(--grape)}
 .rc-theme-mono{border-color:var(--ink);background:#fff}
 .rc-theme-mono .rc-name{color:var(--ink)}
@@ -53,20 +53,20 @@
 .nt-tag .nt-name{font-size:2rem;font-weight:900;letter-spacing:-.5px;line-height:1.15;overflow-wrap:anywhere}
 .nt-tag .nt-sub{color:var(--muted);font-weight:700;margin-top:4px;overflow-wrap:anywhere}
 .nt-tag .nt-letter{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;
-  background:#fdf0d0;color:var(--coral);font-size:1.4rem;font-weight:900;margin-bottom:8px}
+  background:#efe9ff;color:var(--coral);font-size:1.4rem;font-weight:900;margin-bottom:8px}
 .nt-desk .nt-tag{padding:0}
 .nt-desk .nt-half{padding:20px 14px 14px}
 .nt-desk .nt-half.flip{transform:rotate(180deg)}
 .nt-desk .nt-fold{border-top:2px dashed #b9c4d6;color:var(--muted);font-size:.82rem;font-weight:700;
-  letter-spacing:1px;text-transform:uppercase;padding:5px 0;background:#fffdf6}
+  letter-spacing:1px;text-transform:uppercase;padding:5px 0;background:#fdfcff}
 .nt-desk .nt-name{font-size:2.5rem}
 .nt-small .nt-name{font-size:1.35rem}
 .nt-small .nt-tag{padding:14px 8px}
 .nt-theme-sky::before{background:var(--sky)}.nt-theme-sky .nt-letter{background:#dff0fb;color:#1b6ea8}
 .nt-theme-grape::before{background:var(--grape)}.nt-theme-grape .nt-letter{background:#ece4f6;color:var(--grape)}
-.nt-theme-coral::before{background:var(--coral)}.nt-theme-coral .nt-letter{background:#fde4da;color:#c24a24}
+.nt-theme-coral::before{background:var(--coral)}.nt-theme-coral .nt-letter{background:#ffedd5;color:#c24a24}
 .nt-theme-mint::before{background:#2e9e5b}.nt-theme-mint .nt-letter{background:#e2f4e8;color:#1f7a45}
-.nt-theme-rainbow::before{background:linear-gradient(90deg,#e4572e,#f2b705,#2e9e5b,#2d9cdb,#7b5ea7)}
+.nt-theme-rainbow::before{background:linear-gradient(90deg,#ea7a0a,#f59e0b,#2e9e5b,#2d9cdb,#8b5cf6)}
 .nt-theme-mono::before{background:var(--ink)}.nt-theme-mono .nt-letter{background:#eef2f8;color:var(--ink)}
 .nt-cut{color:var(--muted);font-size:.9rem;margin:6px 0 0}
 
@@ -74,8 +74,8 @@
 .vt-board{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin:8px auto 6px;max-width:920px;text-align:center}
 @media(max-width:720px){.vt-board{grid-template-columns:1fr}}
 .vt-card{border-radius:22px;padding:26px 18px;border:3px solid var(--line);background:#fff}
-.vt-now{border-color:var(--teal);background:linear-gradient(180deg,#eafaf8,#ffffff);box-shadow:var(--shadow)}
-.vt-next{background:#fffdf6}
+.vt-now{border-color:var(--teal);background:linear-gradient(180deg,#f3efff,#ffffff);box-shadow:var(--shadow)}
+.vt-next{background:#fdfcff}
 .vt-label{font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--teal-dark);font-size:.95rem;margin:0}
 .vt-next .vt-label{color:var(--coral)}
 .vt-icon{font-size:clamp(4rem,11vw,6.5rem);line-height:1.15;margin:6px 0;overflow-wrap:anywhere}
@@ -86,14 +86,14 @@
 .vt-strip{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px auto 4px;max-width:920px}
 .vt-strip button{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:none;
   padding:8px 13px;font-size:.98rem}
-.vt-strip button:hover{background:#fdf0d0}
+.vt-strip button:hover{background:#efe9ff}
 .vt-strip button.is-now{background:var(--teal);border-color:var(--teal);color:#fff}
 .vt-strip button.is-done{opacity:.45;text-decoration:line-through}
 .vt-strip button.is-next{border-color:var(--coral);color:#c24a24}
 .vt-presets{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;margin:8px 0 4px}
-.vt-presets button{background:#fdf0d0;color:var(--ink);border-color:var(--sun);box-shadow:none;
+.vt-presets button{background:#efe9ff;color:var(--ink);border-color:var(--sun);box-shadow:none;
   padding:7px 12px;font-size:.92rem}
-.vt-presets button:hover{background:#fbe3a1}
+.vt-presets button:hover{background:#e2d4ff}
 .vt-seq{list-style:none;margin:14px 0;padding:0;text-align:left}
 .vt-seq li{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);
   border-radius:14px;padding:8px 10px;margin-bottom:8px}

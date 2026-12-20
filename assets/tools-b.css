@@ -2,7 +2,7 @@
    group maker, bingo cards. Loaded only by those five pages, after style.css. */
 
 /* ---------- shared bits ---------- */
-.tool-note{background:#fdf0d0;border:2px solid var(--sun);border-radius:14px;padding:12px 16px;font-weight:700}
+.tool-note{background:#efe9ff;border:2px solid var(--sun);border-radius:14px;padding:12px 16px;font-weight:700}
 .stage:fullscreen .esc-hint{z-index:20}
 /* Fullscreen stage is a flex column (style.css): children must not shrink
    below their content (that is how the noise-meter bar collapsed), so the
@@ -15,15 +15,15 @@
 @keyframes sb-bob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-6px) rotate(6deg)}}
 .sb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px;margin:14px 0;text-align:center}
 .sb-grid[data-count="2"]{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
-.sb-team{border:3px solid var(--team,#0e7c7b);border-radius:20px;padding:18px 14px 16px;background:#fff;
-  box-shadow:0 4px 14px rgba(31,42,68,.08);position:relative;overflow:hidden}
-.sb-team::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--team,#0e7c7b)}
-.sb-team.leading{box-shadow:0 0 0 4px var(--sun),0 10px 24px rgba(31,42,68,.16)}
-.sb-team.winner{background:linear-gradient(180deg,#fff8dd,#fff);box-shadow:0 0 0 5px var(--sun),0 14px 30px rgba(242,183,5,.35)}
+.sb-team{border:3px solid var(--team,#6d28c9);border-radius:20px;padding:18px 14px 16px;background:#fff;
+  box-shadow:0 4px 14px rgba(11,30,91,.08);position:relative;overflow:hidden}
+.sb-team::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--team,#6d28c9)}
+.sb-team.leading{box-shadow:0 0 0 4px var(--sun),0 10px 24px rgba(11,30,91,.16)}
+.sb-team.winner{background:linear-gradient(180deg,#fff8dd,#fff);box-shadow:0 0 0 5px var(--sun),0 14px 30px rgba(245,158,11,.35)}
 .sb-badge{position:absolute;top:16px;right:12px;background:var(--sun);color:var(--ink);font-weight:900;
   font-size:.8rem;border-radius:999px;padding:3px 11px}
 .sb-name{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:900;margin:8px 0 0;word-break:break-word}
-.sb-score{font-size:clamp(3.6rem,10vw,6.2rem);font-weight:900;line-height:1.05;color:var(--team,#0e7c7b);
+.sb-score{font-size:clamp(3.6rem,10vw,6.2rem);font-weight:900;line-height:1.05;color:var(--team,#6d28c9);
   font-variant-numeric:tabular-nums}
 .sb-score.pop{animation:sb-pop .35s ease}
 @keyframes sb-pop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
@@ -69,19 +69,19 @@
 /* ---------- seating chart ---------- */
 .seat-front{max-width:560px;margin:6px auto 16px;background:var(--ink);color:#fff;font-weight:900;
   letter-spacing:2px;text-transform:uppercase;border-radius:12px;padding:10px 16px;text-align:center}
-.seat-front small{display:block;letter-spacing:0;text-transform:none;font-weight:700;color:#ffd95e}
+.seat-front small{display:block;letter-spacing:0;text-transform:none;font-weight:700;color:#fbbf24}
 .seat-rows{display:grid;gap:12px;justify-content:center}
 .seat-row{display:flex;gap:12px;justify-content:center;flex-wrap:nowrap}
 .seat-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
-.seat-table{border:3px solid var(--line);border-radius:20px;padding:16px;background:#fffdf6}
+.seat-table{border:3px solid var(--line);border-radius:20px;padding:16px;background:#fdfcff}
 .seat-table h3{margin:0 0 12px}
 .seat-table .seat-cells{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seat-table.of-6 .seat-cells{grid-template-columns:1fr 1fr 1fr}
-.seat{font:inherit;font-weight:800;background:#dff3f2;border:2px solid var(--teal);color:var(--ink);
+.seat{font:inherit;font-weight:800;background:#ece4ff;border:2px solid var(--teal);color:var(--ink);
   border-radius:14px;padding:14px 8px;min-width:0;flex:1 1 104px;cursor:pointer;word-break:break-word;box-shadow:none}
-.seat:hover{background:#c9ebe9;transform:none}
-.seat.empty{background:#f4efe0;border-style:dashed;border-color:#cfc4a4;color:var(--muted);font-weight:700}
-.seat.selected{background:var(--sun);border-color:#c98f00;box-shadow:0 0 0 4px rgba(242,183,5,.4)}
+.seat:hover{background:#ddd0ff;transform:none}
+.seat.empty{background:#f1edfb;border-style:dashed;border-color:#cfc4ec;color:var(--muted);font-weight:700}
+.seat.selected{background:var(--sun);border-color:#c98f00;box-shadow:0 0 0 4px rgba(245,158,11,.4)}
 .seat-table .seat{min-width:0;width:100%}
 .stage:fullscreen .seat-setup{display:none!important}
 .stage:fullscreen .seat-chart-wrap{flex:1 0 auto;width:100%;display:flex;flex-direction:column;justify-content:center;margin-bottom:0}
