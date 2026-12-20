@@ -27,8 +27,9 @@
     var copies = Math.min(4, Math.max(1, parseInt(document.getElementById("ntCopies").value, 10) || 1));
 
     function inner(name) {
-      var letter = showLetter && name
-        ? '<div><span class="nt-letter" aria-hidden="true">' + CP.esc(name.charAt(0).toUpperCase()) + "</span></div>" : "";
+      var first = Array.from(name.trim())[0] || "";
+      var letter = showLetter && first
+        ? '<div><span class="nt-letter" aria-hidden="true">' + CP.esc(first.toUpperCase()) + "</span></div>" : "";
       return letter + '<div class="nt-name">' + CP.esc(name) + "</div>" +
         (sub ? '<div class="nt-sub">' + CP.esc(sub) + "</div>" : "");
     }
@@ -55,7 +56,12 @@
       " children — press Print. Tick “Background graphics” for the colours, and test-print one page first to check the size.";
   });
 
+  /* Regenerate from the current inputs first, so Print never produces a
+     blank page (nothing made yet) or stale tags (inputs edited since). */
   document.querySelectorAll("[data-print]").forEach(function (btn) {
-    btn.addEventListener("click", function () { window.print(); });
+    btn.addEventListener("click", function () {
+      document.getElementById("ntBtn").click();
+      if (outEl.innerHTML) window.print();
+    });
   });
 })();

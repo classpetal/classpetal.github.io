@@ -43,11 +43,14 @@
     var days = COLUMNS[colsKey];
     var starCount = colsKey === "stars20" ? 20 : 10;
 
-    function goalLine() {
-      return goal ? '<p class="rc-goal">My goal: <b>' + CP.esc(goal) + "</b></p>" : "";
+    function goalLine(whose) {
+      return goal ? '<p class="rc-goal">' + whose + " goal: <b>" + CP.esc(goal) + "</b></p>" : "";
     }
-    function rewardLine() {
-      return reward ? '<p class="rc-reward">When my chart is full, I can <b>' + CP.esc(reward) + "</b> 🎉</p>" : "";
+    function rewardLine(classChart) {
+      if (!reward) return "";
+      return classChart
+        ? '<p class="rc-reward">When our chart is full, we can <b>' + CP.esc(reward) + "</b> 🎉</p>"
+        : '<p class="rc-reward">When my chart is full, I can <b>' + CP.esc(reward) + "</b> 🎉</p>";
     }
 
     if (mode === "class") {
@@ -68,8 +71,9 @@
         }).join("");
       }
       outEl.innerHTML = '<div class="sheet rc-sheet"><div class="rc-chart ' + theme + '">' +
-        "<p>⭐ ⭐ ⭐</p><h2>" + CP.esc(title) + "</h2>" + goalLine() +
-        '<table class="rc-table">' + head + body + "</table>" + rewardLine() +
+        "<p>⭐ ⭐ ⭐</p><h2>" + CP.esc(title) + "</h2>" + goalLine("Our") +
+        '<table class="rc-table"><thead>' + head + "</thead><tbody>" + body + "</tbody></table>" +
+        rewardLine(true) +
         "</div></div>";
       statusEl.textContent = "One class chart for " + names.length + " children ready — press Print. Tick “Background graphics” for the colours.";
       return;
@@ -78,9 +82,9 @@
     outEl.innerHTML = names.map(function (name) {
       var grid;
       if (days) {
-        grid = '<table class="rc-table"><tr>' +
-          days.map(function (d) { return "<th>" + d + "</th>"; }).join("") + "</tr><tr>" +
-          days.map(function () { return '<td class="rc-box">☆</td>'; }).join("") + "</tr></table>" +
+        grid = '<table class="rc-table"><thead><tr>' +
+          days.map(function (d) { return "<th>" + d + "</th>"; }).join("") + "</tr></thead><tbody><tr>" +
+          days.map(function () { return '<td class="rc-box">☆</td>'; }).join("") + "</tr></tbody></table>" +
           '<p class="hint">Colour a star, add a sticker, or draw a smiley each day you meet your goal.</p>';
       } else {
         grid = '<div class="rc-stars">' + starCells(starCount) + "</div>" +
@@ -88,13 +92,18 @@
       }
       return '<div class="sheet rc-sheet"><div class="rc-chart ' + theme + '">' +
         "<p>⭐ ⭐ ⭐</p><h2>" + CP.esc(title) + "</h2>" +
-        '<p class="rc-name">' + CP.esc(name) + "</p>" + goalLine() + grid + rewardLine() +
+        '<p class="rc-name">' + CP.esc(name) + "</p>" + goalLine("My") + grid + rewardLine(false) +
         "</div></div>";
     }).join("");
     statusEl.textContent = names.length + " reward chart(s) ready — press Print. Tick “Background graphics” for the colours.";
   });
 
+  /* Regenerate from the current inputs first, so Print never produces a
+     blank page (nothing made yet) or a stale chart (inputs edited since). */
   document.querySelectorAll("[data-print]").forEach(function (btn) {
-    btn.addEventListener("click", function () { window.print(); });
+    btn.addEventListener("click", function () {
+      document.getElementById("rcBtn").click();
+      if (outEl.innerHTML) window.print();
+    });
   });
 })();

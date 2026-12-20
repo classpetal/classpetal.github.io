@@ -61,10 +61,13 @@
   var outEl = document.getElementById("fcOut");
   var statusEl = document.getElementById("fcStatus");
 
-  wordsEl.value = CP.load("flashcards.words", "");
+  var savedWords = CP.load("flashcards.words", "");
+  wordsEl.value = typeof savedWords === "string" ? savedWords : "";
   ["fcSize", "fcMode", "fcCase", "fcTheme"].forEach(function (id) {
     var saved = CP.load("flashcards." + id, "");
-    if (saved) document.getElementById(id).value = saved;
+    var el = document.getElementById(id);
+    var valid = Array.prototype.some.call(el.options, function (o) { return o.value === saved; });
+    if (saved && valid) el.value = saved;
   });
   document.getElementById("fcShuffle").checked = CP.load("flashcards.shuffle", false);
   document.getElementById("fcHintFront").checked = CP.load("flashcards.hintFront", false);
@@ -106,7 +109,7 @@
     if (mode === "upper") return word.toUpperCase();
     if (mode === "lower") return word.toLowerCase();
     if (mode === "title") return word.replace(/\S+/g, function (w) {
-      return w.charAt(0).toUpperCase() + w.slice(1);
+      return w.replace(/[a-z]/i, function (ch) { return ch.toUpperCase(); });
     });
     return word;
   }
@@ -116,11 +119,12 @@
       (hintFront && card.hint ? '<span class="fc-hint">' + CP.esc(card.hint) + "</span>" : "") +
       "</div>";
   }
-  function backCard(card) {
+  function backCard(card, caseMode) {
+    var word = cased(card.word, caseMode);
     var body = card.hint
       ? '<span class="fc-hint" style="font-size:1.15rem">' + CP.esc(card.hint) + "</span>"
-      : '<span class="fc-hint">Read it • Spell it<br>Say a sentence with “' + CP.esc(card.word) + '”</span>';
-    return '<div class="fc-card"><span class="fc-back-label">★ ' + CP.esc(card.word) + "</span>" + body + "</div>";
+      : '<span class="fc-hint">Read it • Spell it<br>Say a sentence with “' + CP.esc(word) + '”</span>';
+    return '<div class="fc-card"><span class="fc-back-label">★ ' + CP.esc(word) + "</span>" + body + "</div>";
   }
   var BLANK = '<div class="fc-card fc-blank" aria-hidden="true"></div>';
 
@@ -144,6 +148,14 @@
       '<div class="fc-grid size-' + size + '">' + cardsHtml.join("") + "</div></div>";
   }
 
+  var lastMade = null;
+  function signature() {
+    return [wordsEl.value, document.getElementById("fcSize").value,
+      document.getElementById("fcMode").value, document.getElementById("fcCase").value,
+      document.getElementById("fcTheme").value, document.getElementById("fcShuffle").checked,
+      document.getElementById("fcHintFront").checked].join("|");
+  }
+
   function make() {
     var cards = parseCards(wordsEl.value);
     if (!cards.length) {
@@ -151,8 +163,9 @@
       outEl.innerHTML = "";
       return;
     }
+    var totalCards = cards.length;
     if (cards.length > 200) cards = cards.slice(0, 200);
-    var size = document.getElementById("fcSize").value;
+    var size = PER_PAGE[document.getElementById("fcSize").value] ? document.getElementById("fcSize").value : "medium";
     var mode = document.getElementById("fcMode").value;
     var caseMode = document.getElementById("fcCase").value;
     var theme = document.getElementById("fcTheme").value;
@@ -178,13 +191,15 @@
       if (mode === "frontback") {
         var padded = pageCards.slice();
         while (padded.length < perPage) padded.push(null);
-        var backs = mirrorRows(padded, cols).map(function (c) { return c ? backCard(c) : BLANK; });
+        var backs = mirrorRows(padded, cols).map(function (c) { return c ? backCard(c, caseMode) : BLANK; });
         html += sheet(backs, size, theme,
           "Backs — sheet " + (p + 1) + " (print double-sided, flip on long edge)");
       }
     });
     outEl.innerHTML = html;
+    lastMade = signature();
     statusEl.textContent = cards.length + " flashcard(s) on " + pages.length + " sheet(s)" +
+      (totalCards > 200 ? " (only the first 200 of your " + totalCards + " words)" : "") +
       (mode === "frontback"
         ? ". Print double-sided, flip on the long edge, then cut along the dashed lines."
         : ". Press Print, then cut along the dashed lines.");
@@ -192,7 +207,9 @@
 
   document.getElementById("fcBtn").addEventListener("click", make);
   document.getElementById("fcPrintBtn").addEventListener("click", function () {
-    if (!outEl.innerHTML) make();
+    /* Regenerate if anything changed since the preview (but not on every
+       print, so a shuffled preview prints exactly as shown). */
+    if (!outEl.innerHTML || signature() !== lastMade) make();
     if (outEl.innerHTML) window.print();
   });
   ["fcSize", "fcMode", "fcCase", "fcTheme", "fcShuffle", "fcHintFront"].forEach(function (id) {

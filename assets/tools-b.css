@@ -1,16 +1,20 @@
-/* ClassPetal tools set B: team scoreboard, flashcard maker, seating chart.
-   Loaded only by those three pages, after style.css. */
+/* ClassPetal tools set B: team scoreboard, flashcard maker, seating chart,
+   group maker, bingo cards. Loaded only by those five pages, after style.css. */
 
 /* ---------- shared bits ---------- */
 .tool-note{background:#fdf0d0;border:2px solid var(--sun);border-radius:14px;padding:12px 16px;font-weight:700}
 .stage:fullscreen .esc-hint{z-index:20}
+/* Fullscreen stage is a flex column (style.css): children must not shrink
+   below their content (that is how the noise-meter bar collapsed), so the
+   stage scrolls instead. Growers below use flex:1 0 auto for the same reason. */
+.stage:fullscreen>*{flex-shrink:0}
 
 /* ---------- team scoreboard ---------- */
 .sb-banner{font-size:clamp(1.3rem,3.4vw,2rem);font-weight:900;min-height:1.5em;margin:4px 0 10px}
 .sb-banner .crown{display:inline-block;animation:sb-bob 1s ease-in-out infinite alternate}
 @keyframes sb-bob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-6px) rotate(6deg)}}
-.sb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:14px 0;text-align:center}
-.sb-grid[data-count="2"]{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px;margin:14px 0;text-align:center}
+.sb-grid[data-count="2"]{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .sb-team{border:3px solid var(--team,#0e7c7b);border-radius:20px;padding:18px 14px 16px;background:#fff;
   box-shadow:0 4px 14px rgba(31,42,68,.08);position:relative;overflow:hidden}
 .sb-team::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--team,#0e7c7b)}
@@ -28,14 +32,15 @@
 .sb-points .minus{background:#fff;color:var(--coral);border-color:var(--coral)}
 .sb-setup-rows{display:grid;gap:10px;margin:10px 0}
 .sb-setup-row{display:flex;gap:10px;align-items:center}
-.sb-setup-row input[type=text]{flex:1}
-.sb-swatches{display:flex;gap:6px;flex:none}
+.sb-setup-row input[type=text]{flex:1;min-width:0}
+.sb-swatches{display:flex;gap:6px;flex:none;flex-wrap:wrap}
 .sb-swatch{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);
   padding:0;cursor:pointer}
 .sb-swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink);transform:scale(1.12)}
 .sb-remove{flex:none;padding:8px 14px}
 .stage:fullscreen .sb-setup{display:none!important}
-.stage:fullscreen .sb-grid{flex:1;align-content:center;width:100%}
+.stage:fullscreen .sb-grid{flex:1 0 auto;align-content:center;width:100%}
+.stage:fullscreen .sb-banner,.stage:fullscreen .controls{flex:none}
 @media (prefers-reduced-motion:reduce){.sb-banner .crown,.sb-score.pop{animation:none}}
 
 /* ---------- flashcard maker ---------- */
@@ -47,7 +52,7 @@
 .fc-grid.size-small{grid-template-columns:repeat(4,1fr)}
 .fc-card{border:2px dashed #b9c4d6;border-radius:14px;aspect-ratio:3/2;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;background:#fff;overflow:hidden}
-.fc-card .fc-word{font-weight:900;line-height:1.1;word-break:break-word;color:var(--ink)}
+.fc-card .fc-word{font-weight:900;line-height:1.1;word-break:break-word;overflow-wrap:anywhere;color:var(--ink)}
 .size-large .fc-word{font-size:2.6rem}
 .size-medium .fc-word{font-size:1.85rem}
 .size-small .fc-word{font-size:1.3rem}
@@ -67,28 +72,43 @@
 .seat-front small{display:block;letter-spacing:0;text-transform:none;font-weight:700;color:#ffd95e}
 .seat-rows{display:grid;gap:12px;justify-content:center}
 .seat-row{display:flex;gap:12px;justify-content:center;flex-wrap:nowrap}
-.seat-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.seat-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
 .seat-table{border:3px solid var(--line);border-radius:20px;padding:16px;background:#fffdf6}
 .seat-table h3{margin:0 0 12px}
 .seat-table .seat-cells{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seat-table.of-6 .seat-cells{grid-template-columns:1fr 1fr 1fr}
 .seat{font:inherit;font-weight:800;background:#dff3f2;border:2px solid var(--teal);color:var(--ink);
-  border-radius:14px;padding:14px 8px;min-width:104px;flex:1;cursor:pointer;word-break:break-word;box-shadow:none}
+  border-radius:14px;padding:14px 8px;min-width:0;flex:1 1 104px;cursor:pointer;word-break:break-word;box-shadow:none}
 .seat:hover{background:#c9ebe9;transform:none}
 .seat.empty{background:#f4efe0;border-style:dashed;border-color:#cfc4a4;color:var(--muted);font-weight:700}
 .seat.selected{background:var(--sun);border-color:#c98f00;box-shadow:0 0 0 4px rgba(242,183,5,.4)}
 .seat-table .seat{min-width:0;width:100%}
 .stage:fullscreen .seat-setup{display:none!important}
-.stage:fullscreen .seat-chart-wrap{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center}
+.stage:fullscreen .seat-chart-wrap{flex:1 0 auto;width:100%;display:flex;flex-direction:column;justify-content:center;margin-bottom:0}
 @media(max-width:720px){
   .seat-row{flex-wrap:wrap}
-  .seat{min-width:82px;padding:11px 6px}
+  .seat{flex-basis:82px;padding:11px 6px}
   .sb-setup-row{flex-wrap:wrap}
+}
+
+/* ---------- group maker ---------- */
+.groups{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+.group-empty{grid-column:1/-1;text-align:center;margin:10px 0}
+.stage:fullscreen .group-setup{display:none!important}
+.stage:fullscreen .groups{flex:1 0 auto;width:100%;align-content:center;margin-bottom:0}
+
+/* ---------- bingo cards ---------- */
+@media(max-width:560px){
+  .bingo-sheet{padding:12px}
+  .bingo-grid div{min-height:56px;padding:3px;font-size:.78rem}
+  .fc-grid.size-large{grid-template-columns:1fr}
+  .fc-grid.size-medium,.fc-grid.size-small{grid-template-columns:repeat(2,1fr)}
+  .fc-sheet{padding:12px}
 }
 
 /* ---------- print: only the tool output ---------- */
 @media print{
-  .sb-setup,.seat-setup,.fc-setup{display:none!important}
+  .sb-setup,.seat-setup,.fc-setup,.group-setup,.esc-hint,.group-empty{display:none!important}
   .sb-points,.sb-badge{display:none!important}
   .sb-grid{grid-template-columns:repeat(2,1fr)}
   .sb-team{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -99,4 +119,16 @@
   .seat{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .seat-front{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .seat-table,.seat-row{break-inside:avoid}
+  .seat{padding:8px 4px;font-size:.92rem}
+  .sb-score{font-size:3.2rem}
+  .group-card{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* Bingo: fixed sheet heights so 1/2/4-per-page really means that many per
+     page on A4 and Letter, and a card never splits across pages. The grid
+     stretches to fill the sheet instead of leaving half the page blank. */
+  .bingo-sheet{break-inside:avoid;display:flex;flex-direction:column}
+  .bingo-sheet .bingo-grid{flex:1;grid-auto-rows:1fr}
+  .bingo-sheet .bingo-grid div{min-height:0}
+  .bingo-sheet.per-1{height:245mm}
+  .bingo-sheet.per-2{float:none;width:auto;height:122mm;margin:0 0 4mm;page-break-after:auto}
+  .bingo-sheet.per-4{float:none;display:inline-block;vertical-align:top;width:47.5%;height:122mm;margin:0 1% 4mm;page-break-after:auto}
 }

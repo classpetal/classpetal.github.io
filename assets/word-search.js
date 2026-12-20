@@ -14,8 +14,9 @@
   };
   function parseWords(text) {
     var seen = {}, out = [];
-    String(text || "").split(/[\n,;]+/).forEach(function (raw) {
-      var w = raw.toUpperCase().replace(/[^A-Z]/g, "");
+    String(text || "").split(/[\n,;\s]+/).forEach(function (raw) {
+      var folded = raw.normalize ? raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : raw;
+      var w = folded.toUpperCase().replace(/[^A-Z]/g, "");
       if (w.length >= 2 && !seen[w]) { seen[w] = 1; out.push(w); }
     });
     return out;
@@ -89,9 +90,14 @@
   }
   function render() {
     var words = parseWords(wordsEl.value);
-    if (!words.length) { statusEl.textContent = "Add at least one word (two letters or more) to make a puzzle."; outEl.innerHTML = ""; return; }
+    if (!words.length) { current = null; statusEl.textContent = "Add at least one word (two letters or more) to make a puzzle."; outEl.innerHTML = ""; return; }
     var size = parseInt(sizeEl.value, 10);
     current = generatePuzzle(words, size, levelEl.value);
+    if (!current.placed.length) {
+      statusEl.textContent = "None of those words fit a " + size + " × " + size + " grid. Could not fit: " +
+        current.unplaced.join(", ") + ". Shorten the words or choose a bigger grid.";
+      current = null; outEl.innerHTML = ""; return;
+    }
     var title = titleEl.value.trim() || "Word Search";
     outEl.innerHTML = sheet("wsPuzzleSheet", title, current, false) + sheet("wsKeySheet", title, current, true);
     if (current.unplaced.length) {
@@ -104,6 +110,7 @@
   document.getElementById("wsBtn").addEventListener("click", render);
   document.getElementById("wsAgainBtn").addEventListener("click", render);
   keyBtn.addEventListener("click", function () {
+    if (!current) { statusEl.textContent = "Make a word search first, then show the answer key."; return; }
     showKey = !showKey;
     keyBtn.setAttribute("aria-pressed", String(showKey));
     keyBtn.textContent = showKey ? "Hide answer key" : "Show answer key";
@@ -111,14 +118,19 @@
     if (key) key.hidden = !showKey;
   });
   function printMode(key) {
+    if (!current) { statusEl.textContent = "Make a word search first, then print it."; return; }
     document.body.classList.toggle("printing-key", !!key);
     window.print();
   }
+  window.addEventListener("afterprint", function () {
+    document.body.classList.remove("printing-key");
+  });
   document.getElementById("wsPrintBtn").addEventListener("click", function () { printMode(false); });
   document.getElementById("wsPrintKeyBtn").addEventListener("click", function () { printMode(true); });
   document.querySelectorAll("[data-ws-preset]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var name = btn.getAttribute("data-ws-preset");
+      if (!PRESETS[name]) return;
       wordsEl.value = PRESETS[name].join(", ");
       titleEl.value = { sight: "Sight Words Word Search", animals: "Animals Word Search", colours: "Colours Word Search", space: "Space Word Search" }[name];
       render();

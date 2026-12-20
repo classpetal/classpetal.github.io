@@ -27,17 +27,17 @@
   };
   function dieHtml(value, sides, rolling) {
     var inner;
-    if (sides === 6) {
+    if (sides === 6 && PIPS[value]) {
       inner = PIPS[value].map(function (p) {
-        return '<span class="pip" style="left:calc(' + p[0] + '% - 10px);top:calc(' + p[1] + '% - 10px)"></span>';
+        return '<span class="pip" style="left:' + p[0] + '%;top:' + p[1] + '%"></span>';
       }).join("");
     } else {
       inner = '<span class="die-num">' + value + '</span><span class="die-kind">d' + sides + "</span>";
     }
     return '<div class="die' + (rolling ? " rolling" : "") + '">' + inner + "</div>";
   }
-  function paint(rolling) {
-    var sides = parseInt(sidesEl.value, 10);
+  function paint(rolling, sidesOverride) {
+    var sides = sidesOverride || parseInt(sidesEl.value, 10);
     diceEl.innerHTML = values.map(function (v) { return dieHtml(v, sides, rolling); }).join("");
     diceEl.setAttribute("aria-label", "Dice showing " + values.join(" and "));
     var total = values.reduce(function (a, b) { return a + b; }, 0);
@@ -47,6 +47,7 @@
     if (!soundEl.checked) return;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.resume) { var resumed = audioCtx.resume(); if (resumed && resumed.catch) resumed.catch(function () {}); }
       for (var i = 0; i < 5; i++) {
         var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.type = "triangle";
@@ -83,11 +84,11 @@
     var count = parseInt(countEl.value, 10), sides = parseInt(sidesEl.value, 10), spins = 0;
     var iv = setInterval(function () {
       values = rollDice(count, sides);
-      paint(true);
+      paint(true, sides);
       if (++spins >= 9) {
         clearInterval(iv);
         values = rollDice(count, sides);
-        paint(false);
+        paint(false, sides);
         statusEl.textContent = hideEl.checked
           ? "Dice rolled — work out the total, then untick Hide total to check."
           : "Rolled " + values.join(", ") + ". Press space to roll again.";
@@ -97,6 +98,7 @@
   }
   document.querySelectorAll("[data-dr-mode]").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      if (busy) return;
       mode = btn.getAttribute("data-dr-mode");
       document.querySelectorAll("[data-dr-mode]").forEach(function (b) {
         b.setAttribute("aria-pressed", String(b === btn));
@@ -114,13 +116,15 @@
   rollBtn.addEventListener("click", roll);
   [countEl, sidesEl].forEach(function (el) {
     el.addEventListener("change", function () {
+      if (busy) return;
       values = rollDice(parseInt(countEl.value, 10), parseInt(sidesEl.value, 10));
       paint(false);
     });
   });
-  hideEl.addEventListener("change", function () { if (mode === "dice") paint(false); });
+  hideEl.addEventListener("change", function () { if (mode === "dice" && !busy) paint(false); });
   document.addEventListener("keydown", function (e) {
-    if (e.code === "Space" && !/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)) {
+    if (e.code === "Space" && !e.ctrlKey && !e.metaKey && !e.altKey &&
+        !/INPUT|TEXTAREA|SELECT|BUTTON/.test((document.activeElement || {}).tagName || "")) {
       e.preventDefault(); roll();
     }
   });

@@ -7,19 +7,21 @@
 /* ---------- Reward chart maker ---------- */
 .rc-sheet{text-align:center}
 .rc-chart{border:6px solid var(--sun);border-radius:18px;padding:26px 24px 22px;background:#fffef8}
-.rc-chart h2{font-size:2rem;margin:2px 0 4px;letter-spacing:-.5px}
-.rc-chart .rc-name{font-family:"Segoe Print","Comic Sans MS",cursive;font-size:1.9rem;color:var(--teal-dark);margin:6px 0 2px}
-.rc-chart .rc-goal{color:var(--muted);font-size:1.05rem;margin:4px auto 16px;max-width:640px}
+.rc-chart h2{font-size:2rem;margin:2px 0 4px;letter-spacing:-.5px;overflow-wrap:anywhere}
+.rc-chart .rc-name{font-family:"Segoe Print","Comic Sans MS",cursive;font-size:1.9rem;color:var(--teal-dark);margin:6px 0 2px;overflow-wrap:anywhere}
+.rc-chart .rc-goal{color:var(--muted);font-size:1.05rem;margin:4px auto 16px;max-width:640px;overflow-wrap:anywhere}
 .rc-chart .rc-goal b{color:var(--ink)}
 .rc-stars{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px auto 6px;max-width:680px}
 .rc-stars .rc-cell{width:64px;height:64px;border:3px dashed #e3d5a8;border-radius:16px;display:grid;place-items:center;
   font-size:2rem;color:#e8cf7e;background:#fff}
-.rc-table{width:100%;border-collapse:collapse;margin:12px 0 4px;background:#fff}
-.rc-table th,.rc-table td{border:2px solid var(--line);padding:8px 6px;text-align:center;font-size:1.05rem}
-.rc-table th{background:#fdf0d0;font-weight:800}
-.rc-table td.rc-who{text-align:left;font-weight:800;white-space:nowrap;padding-left:12px}
-.rc-table td.rc-box{font-size:1.5rem;color:#e8cf7e;width:64px;height:52px}
-.rc-reward{margin:16px auto 2px;font-size:1.05rem;color:var(--muted)}
+/* table-layout:fixed keeps a 20-star class chart (21 columns) inside the
+   sheet/page instead of overflowing and clipping the last stars. */
+.rc-table{width:100%;border-collapse:collapse;margin:12px 0 4px;background:#fff;table-layout:fixed}
+.rc-table th,.rc-table td{border:2px solid var(--line);padding:8px 6px;text-align:center;font-size:1.05rem;overflow-wrap:anywhere}
+.rc-table th{background:#fdf0d0;font-weight:800;padding:6px 2px}
+.rc-table td.rc-who{text-align:left;font-weight:800;width:20%;padding-left:12px}
+.rc-table td.rc-box{font-size:1.35rem;color:#e8cf7e;height:52px;padding:6px 2px}
+.rc-reward{margin:16px auto 2px;font-size:1.05rem;color:var(--muted);overflow-wrap:anywhere}
 .rc-reward b{color:var(--coral)}
 .rc-theme-sky{border-color:var(--sky)}.rc-theme-sky .rc-name{color:#1b6ea8}
 .rc-theme-sky .rc-stars .rc-cell{border-color:#bcdcf2;color:#9ccbe9}
@@ -48,8 +50,8 @@
 .nt-grid.nt-small{grid-template-columns:1fr 1fr 1fr}
 .nt-tag{border:2px dashed #b9c4d6;border-radius:14px;padding:18px 14px;background:#fff;position:relative;overflow:hidden}
 .nt-tag::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--sun)}
-.nt-tag .nt-name{font-size:2rem;font-weight:900;letter-spacing:-.5px;line-height:1.15;word-break:break-word}
-.nt-tag .nt-sub{color:var(--muted);font-weight:700;margin-top:4px}
+.nt-tag .nt-name{font-size:2rem;font-weight:900;letter-spacing:-.5px;line-height:1.15;overflow-wrap:anywhere}
+.nt-tag .nt-sub{color:var(--muted);font-weight:700;margin-top:4px;overflow-wrap:anywhere}
 .nt-tag .nt-letter{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;
   background:#fdf0d0;color:var(--coral);font-size:1.4rem;font-weight:900;margin-bottom:8px}
 .nt-desk .nt-tag{padding:0}
@@ -76,9 +78,9 @@
 .vt-next{background:#fffdf6}
 .vt-label{font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--teal-dark);font-size:.95rem;margin:0}
 .vt-next .vt-label{color:var(--coral)}
-.vt-icon{font-size:clamp(4rem,11vw,6.5rem);line-height:1.15;margin:6px 0}
+.vt-icon{font-size:clamp(4rem,11vw,6.5rem);line-height:1.15;margin:6px 0;overflow-wrap:anywhere}
 .vt-next .vt-icon{font-size:clamp(2.6rem,7vw,4rem)}
-.vt-title{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;letter-spacing:-1px;line-height:1.1;margin:0;word-break:break-word}
+.vt-title{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;letter-spacing:-1px;line-height:1.1;margin:0;overflow-wrap:anywhere}
 .vt-next .vt-title{font-size:clamp(1.5rem,4vw,2.1rem)}
 .vt-time{color:var(--muted);font-weight:800;font-size:1.15rem;margin:8px 0 0;min-height:1.4em}
 .vt-strip{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px auto 4px;max-width:920px}
@@ -95,17 +97,42 @@
 .vt-seq{list-style:none;margin:14px 0;padding:0;text-align:left}
 .vt-seq li{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);
   border-radius:14px;padding:8px 10px;margin-bottom:8px}
-.vt-seq .vt-seq-icon{font-size:1.6rem;width:40px;text-align:center;flex:none}
-.vt-seq input[type=text]{padding:8px 10px}
+.vt-seq .vt-seq-icon{font-size:1.6rem;width:40px;text-align:center;flex:none;overflow-wrap:anywhere}
+.vt-seq input[type=text]{padding:8px 10px;min-width:0}
+.vt-seq input[data-label]{flex:1 1 auto}
 .vt-seq .vt-seq-time{width:110px;flex:none}
 .vt-seq .vt-mini{padding:6px 11px;font-size:.9rem;flex:none}
+@media(max-width:640px){
+  /* Icon + label + time + 3 buttons overflowed a phone-width stage. */
+  .vt-seq li{flex-wrap:wrap}
+  .vt-seq .vt-seq-icon{width:32px}
+  .vt-seq input[data-label]{flex:1 1 140px}
+  .vt-seq .vt-seq-time{width:84px}
+}
 .stage:fullscreen .vt-board{width:100%}
+/* Full screen is the projector board: hide the builder, tip and any
+   printable cards so only board + strip + controls + status show
+   (the stage still scrolls on short screens; Esc hint is shared CSS). */
+.stage:fullscreen .vt-builder,.stage:fullscreen .vt-tip,
+.stage:fullscreen #vtOut{display:none!important}
 .stage:fullscreen .vt-icon{font-size:clamp(5rem,16vh,8rem)}
 .vt-print-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;
   margin:18px auto;max-width:820px}
 .vt-print-card{border:2px dashed #b9c4d6;border-radius:16px;padding:20px 12px;text-align:center;background:#fff}
 .vt-print-card .vt-icon{font-size:3.4rem}
 .vt-print-card .vt-title{font-size:1.6rem}
+
+@media(max-width:560px){
+  .rc-chart{padding:18px 12px 16px}
+  .rc-chart h2{font-size:1.55rem}
+  .rc-chart .rc-name{font-size:1.5rem}
+  .rc-stars{gap:7px}
+  .rc-stars .rc-cell{width:50px;height:50px;font-size:1.6rem}
+  .nt-desk .nt-name{font-size:1.9rem}
+  .nt-large .nt-name{font-size:1.55rem}
+  .nt-small .nt-name{font-size:1.1rem}
+  .vt-card{padding:18px 12px}
+}
 
 /* ---------- Print: only the tool output ---------- */
 @media print{
@@ -114,6 +141,9 @@
   .rc-sheet:last-child{page-break-after:auto}
   .nt-grid{max-width:none}
   .nt-tag,.vt-print-card{page-break-inside:avoid}
+  /* Long class charts split over pages: keep rows whole (the thead
+     header row repeats via the browser's table-header-group default). */
+  .rc-table tr{page-break-inside:avoid}
   .vt-board,.vt-strip,.vt-builder,.esc-hint{display:none!important}
   .vt-print-grid{max-width:none}
 }

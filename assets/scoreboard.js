@@ -33,6 +33,7 @@
   var state = CP.load("scoreboard.state", null);
   if (!state || !Array.isArray(state.teams) || state.teams.length < MIN) state = defaultState();
   state.teams = state.teams.slice(0, MAX).map(function (t, i) {
+    t = t && typeof t === "object" ? t : {};
     return {
       name: String(t.name || ("Team " + (i + 1))).slice(0, 40),
       colour: /^#[0-9a-f]{6}$/i.test(t.colour || "") ? t.colour : PALETTE[i % PALETTE.length].hex,
@@ -114,11 +115,15 @@
     setupEl.querySelectorAll("[data-name]").forEach(function (input) {
       input.addEventListener("input", function () {
         var i = parseInt(input.getAttribute("data-name"), 10);
+        var oldName = state.teams[i].name;
         state.teams[i].name = input.value.slice(0, 40);
         save();
         /* Update the card + banner without rebuilding the setup (keeps focus). */
         var card = gridEl.children[i];
         if (card) card.querySelector(".sb-name").textContent = state.teams[i].name || "Team " + (i + 1);
+        if (oldName && bannerEl.textContent.indexOf(oldName) !== -1) {
+          bannerEl.textContent = bannerEl.textContent.replace(oldName, state.teams[i].name || "Team " + (i + 1));
+        }
       });
       input.addEventListener("change", function () {
         var i = parseInt(input.getAttribute("data-name"), 10);
@@ -152,7 +157,8 @@
   });
 
   document.getElementById("sbPasteBtn").addEventListener("click", function () {
-    var names = ClassPetal.parseNames(document.getElementById("sbPaste").value).slice(0, MAX);
+    var pasted = ClassPetal.parseNames(document.getElementById("sbPaste").value);
+    var names = pasted.slice(0, MAX);
     if (names.length < MIN) {
       statusEl.textContent = "Paste at least 2 team names, one per line (up to 8).";
       return;
@@ -162,7 +168,8 @@
     });
     state.finished = false;
     save(); render();
-    statusEl.textContent = names.length + " teams ready — scores reset to zero. Press Full screen and start the game!";
+    statusEl.textContent = names.length + " teams ready — scores reset to zero. Press Full screen and start the game!" +
+      (pasted.length > MAX ? " (Only the first " + MAX + " of your " + pasted.length + " names were used.)" : "");
   });
 
   document.getElementById("sbNameSet").addEventListener("change", function (e) {

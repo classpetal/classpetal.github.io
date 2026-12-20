@@ -50,6 +50,7 @@
   }
   function tone(freq, at, dur, type, vol) {
     var ctx = tone.ctx || (tone.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    if (ctx.resume) { var resumed = ctx.resume(); if (resumed && resumed.catch) resumed.catch(function () {}); }
     var osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.type = type || "sine"; osc.frequency.value = freq;
     gain.gain.setValueAtTime(vol || 0.18, ctx.currentTime + at);
@@ -111,6 +112,10 @@
     if (mode === "stopwatch") return;
     total += sec;
     if (mode === "countdown") { left += sec; if (timerId) endAt += sec * 1000; }
+    if (!timerId && ((mode === "countdown" && left > 0) || (mode === "countup" && elapsed < total))) {
+      if (/Time's up|Target reached/.test(statusEl.textContent)) statusEl.textContent = "Ready when you are.";
+      if (startBtn.textContent === "Start again") startBtn.textContent = "Start";
+    }
     render();
   }
   document.getElementById("plusBtn").addEventListener("click", function () { addSeconds(60); });
@@ -136,13 +141,20 @@
     btn.addEventListener("click", function () { setMode(btn.dataset.mode); });
   });
   document.getElementById("customBtn").addEventListener("click", function () {
-    var m = parseFloat(document.getElementById("customMin").value);
-    var s = parseFloat(document.getElementById("customSec").value) || 0;
-    if (isFinite(m) || s) setMinutes((m || 0) + s / 60);
+    var minRaw = document.getElementById("customMin").value;
+    var secRaw = document.getElementById("customSec").value;
+    var m = String(minRaw).trim() === "" ? 0 : parseFloat(minRaw);
+    var s = String(secRaw).trim() === "" ? 0 : parseFloat(secRaw);
+    if (!isFinite(m) || !isFinite(s) || m < 0 || s < 0 || m > 180 || s > 59 || (m === 0 && s === 0)) {
+      statusEl.textContent = "Enter a valid custom time: minutes 0 to 180 and seconds 0 to 59.";
+      return;
+    }
+    setMinutes(m + s / 60);
   });
   if (hideBox) hideBox.addEventListener("change", render);
   document.addEventListener("keydown", function (e) {
-    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/INPUT|TEXTAREA|SELECT|BUTTON/.test((document.activeElement || {}).tagName || "")) return;
     if (e.code === "Space") { e.preventDefault(); startBtn.click(); }
     else if (e.key === "r" || e.key === "R") setMinutes(total / 60);
     else if (e.key === "f" || e.key === "F") CP.fullscreen(document.getElementById("stage"));

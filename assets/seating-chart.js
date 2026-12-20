@@ -24,7 +24,7 @@
   }
   function clampInt(id, fallback, min, max) {
     var v = parseInt(document.getElementById(id).value, 10);
-    if (!v) v = fallback;
+    if (isNaN(v)) v = fallback;
     return Math.max(min, Math.min(max, v));
   }
   function capacity(s) {
@@ -44,7 +44,7 @@
 
   function parsePairs(text) {
     return String(text || "").split(/\n/)
-      .map(function (line) { return line.split(/\s*(?:,|&|and)\s*/i).map(function (s) { return s.trim(); }); })
+      .map(function (line) { return line.split(/\s*(?:,|&|\band\b)\s*/i).map(function (s) { return s.trim(); }); })
       .filter(function (p) { return p.length >= 2 && p[0] && p[1]; })
       .map(function (p) { return [p[0], p[1]]; });
   }
@@ -102,7 +102,9 @@
     var names = ClassPetal.parseNames(namesEl.value);
     if (document.getElementById("seatExcludeAbsent").checked) {
       var absent = CP.load("picker.absent", []);
-      names = names.filter(function (n) { return absent.indexOf(n) === -1; });
+      if (!Array.isArray(absent)) absent = [];
+      var absentLower = absent.map(function (n) { return String(n).trim().toLowerCase(); });
+      names = names.filter(function (n) { return absentLower.indexOf(n.trim().toLowerCase()) === -1; });
     }
     return names;
   }
@@ -125,12 +127,25 @@
       '">' + (name ? CP.esc(name) : "Empty") + "</button>";
   }
 
+  var hiddenCount = 0, hiddenWarned = false;
   function render() {
     var s = settings();
     var cap = capacity(s);
+    if (selected >= cap) selected = -1;
+    /* Pad up to the layout, but never truncate: shrinking the layout (or
+       switching rows/tables) must not permanently lose seated students.
+       Anyone beyond the current layout is kept and restored if it grows. */
+    while (seats.length < cap) seats.push("");
     var arr = seats.slice(0, cap);
-    while (arr.length < cap) arr.push("");
-    seats = arr;
+    hiddenCount = seats.slice(cap).filter(Boolean).length;
+    if (hiddenCount) {
+      statusEl.textContent = hiddenCount + " seated student(s) do not fit this smaller layout and are hidden — " +
+        "make the layout bigger to bring them back, or shuffle to reseat everyone.";
+      hiddenWarned = true;
+    } else if (hiddenWarned) {
+      hiddenWarned = false;
+      statusEl.textContent = "Everyone fits again — your full seating chart is back.";
+    }
     var html = "";
     if (titleEl.value.trim()) {
       html += '<h2 style="margin:0 0 10px">' + CP.esc(titleEl.value.trim()) + "</h2>";
@@ -192,12 +207,14 @@
       return;
     }
     if (s.mode === "tables" && capacity(s) < names.length) {
-      s.tables = Math.ceil(names.length / s.tableSize);
+      s.tables = Math.min(20, Math.ceil(names.length / s.tableSize));
       document.getElementById("seatTables").value = s.tables;
     }
     if (capacity(s) < names.length) {
       statusEl.textContent = "That layout has " + capacity(s) + " seats but " + names.length +
-        " students. Add a row or column, then try again.";
+        " students. " + (s.mode === "tables"
+          ? "Use tables of 6 or split the class — 20 tables is the maximum here."
+          : "Add a row or column, then try again.");
       return;
     }
     var apartPairs = cleanPairs(parsePairs(apartEl.value), names);
@@ -231,8 +248,12 @@
   document.getElementById("seatOrderBtn").addEventListener("click", function () {
     place(classNames().slice().sort(function (a, b) { return a.localeCompare(b); }), false);
   });
-  document.getElementById("seatPrintBtn").addEventListener("click", function () { window.print(); });
+  document.getElementById("seatPrintBtn").addEventListener("click", function () {
+    if (!seats.some(Boolean)) { statusEl.textContent = "Shuffle seats first, then print your chart."; return; }
+    window.print();
+  });
   document.getElementById("seatCopyBtn").addEventListener("click", function () {
+    if (!seats.some(Boolean)) { statusEl.textContent = "Shuffle seats first, then copy your chart."; return; }
     var s = settings();
     var lines = [];
     if (titleEl.value.trim()) lines.push(titleEl.value.trim());
@@ -268,6 +289,9 @@
   document.querySelectorAll('input[name="seatMode"]').forEach(function (r) {
     r.addEventListener("change", function () { selected = -1; save(); render(); });
   });
+  namesEl.addEventListener("input", function () {
+    if (namesEl.value.trim()) { CP.save("picker.list", namesEl.value); CP.save("groups.list", namesEl.value); }
+  });
   titleEl.addEventListener("input", function () { save(); render(); });
   apartEl.addEventListener("input", save);
 
@@ -283,7 +307,7 @@
   }
   syncModePanels();
   render();
-  if (seats.some(Boolean)) {
+  if (seats.some(Boolean) && !hiddenCount) {
     statusEl.textContent = "Your saved seating chart is back. Shuffle for a new mix, or click two seats to swap.";
   }
 })();
