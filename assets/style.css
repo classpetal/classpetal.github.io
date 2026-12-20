@@ -101,7 +101,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(45,156,219,.45);b
 .roster .tag{background:#f4efe0;border:2px solid var(--line);border-radius:999px;padding:4px 13px;font-weight:700}
 .roster .tag.done{opacity:.42;text-decoration:line-through}
 .roster .tag.absent{opacity:.42;background:#fde4da}
-.roster .tag button{all:unset;cursor:pointer;font-weight:800;margin-left:6px;color:var(--coral)}
+.roster .tag button{all:unset;cursor:pointer;font-weight:800;margin-left:6px;color:var(--coral);padding:6px 8px}
 /* groups */
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:20px;text-align:left}
 .group-card{border-radius:16px;padding:18px;border:2px solid var(--line);background:#fff}

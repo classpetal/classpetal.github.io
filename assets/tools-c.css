@@ -101,7 +101,7 @@
 .vt-seq input[type=text]{padding:8px 10px;min-width:0}
 .vt-seq input[data-label]{flex:1 1 auto}
 .vt-seq .vt-seq-time{width:110px;flex:none}
-.vt-seq .vt-mini{padding:6px 11px;font-size:.9rem;flex:none}
+.vt-seq .vt-mini{padding:10px 14px;min-height:40px;font-size:.9rem;flex:none}
 @media(max-width:640px){
   /* Icon + label + time + 3 buttons overflowed a phone-width stage. */
   .vt-seq li{flex-wrap:wrap}
