@@ -8,6 +8,7 @@
   var absent = CP.load("picker.absent", []);
   var remaining = CP.load("picker.remaining", []);
   var spinning = false;
+  var history = CP.load("picker.history", []);
 
   listEl.value = CP.load("picker.list", "");
   noRepeatBox.checked = CP.load("picker.noRepeat", true);
@@ -21,6 +22,7 @@
     CP.save("picker.absent", absent);
     CP.save("picker.remaining", remaining);
     CP.save("picker.noRepeat", noRepeatBox.checked);
+    CP.save("picker.history", history);
   }
   function renderRoster() {
     var all = names();
@@ -41,10 +43,27 @@
         save(); renderRoster(); updateStatus();
       });
     });
+    renderHistory();
+  }
+  function renderHistory() {
+    var wrap = document.getElementById("historyWrap");
+    var histEl = document.getElementById("history");
+    var undoBtn = document.getElementById("undoBtn");
+    if (undoBtn) undoBtn.disabled = !history.length;
+    if (!wrap || !histEl) return;
+    wrap.hidden = !history.length;
+    histEl.innerHTML = history.map(function (n, i) {
+      return '<span class="tag">' + (i + 1) + ". " + CP.esc(n) + "</span>";
+    }).join("");
   }
   function updateStatus() {
     var p = present();
-    if (!p.length) { statusEl.textContent = "Add your class list to begin."; return; }
+    if (!p.length) { statusEl.textContent = "Add your class list to begin — or press \u201cTry a sample class\u201d to see how it works."; return; }
+    var dups = ClassPetal.duplicateNames(names());
+    if (dups.length) {
+      statusEl.textContent = "Heads up: " + dups.join(", ") + " appears more than once in your list.";
+      return;
+    }
     if (noRepeatBox.checked) {
       var left = remaining.length || p.length;
       statusEl.textContent = left + " of " + p.length + " students still to pick this round.";
@@ -69,6 +88,7 @@
       if (++spins >= 14) {
         clearInterval(iv);
         pickedEl.textContent = result.pick;
+        history.push(result.pick);
         pickedEl.classList.remove("pop"); void pickedEl.offsetWidth; pickedEl.classList.add("pop");
         spinning = false;
         save(); renderRoster(); updateStatus();
@@ -85,17 +105,33 @@
   document.getElementById("importFile").addEventListener("change", function (e) {
     var file = e.target.files[0]; if (!file) return;
     file.text().then(function (text) {
-      listEl.value = text; remaining = []; absent = [];
+      listEl.value = text; remaining = []; absent = []; history = [];
       save(); renderRoster(); updateStatus();
     });
   });
   document.getElementById("clearBtn").addEventListener("click", function () {
     if (!confirm("Clear the saved class list from this browser?")) return;
-    listEl.value = ""; remaining = []; absent = [];
+    listEl.value = ""; remaining = []; absent = []; history = [];
     save(); renderRoster(); updateStatus();
   });
+  document.getElementById("undoBtn").addEventListener("click", function () {
+    var last = history.pop();
+    if (!last) return;
+    if (noRepeatBox.checked && present().indexOf(last) !== -1 && remaining.indexOf(last) === -1) {
+      remaining.push(last);
+    }
+    pickedEl.textContent = "Who's next?";
+    save(); renderRoster(); updateStatus();
+    statusEl.textContent = last + " is back in the hat.";
+  });
+  document.getElementById("sampleBtn").addEventListener("click", function () {
+    listEl.value = ["Amelia","Ben","Chloe","Dev","Ella","Finn","Grace","Hassan","Isla","Jack","Kavya","Liam"].join("\n");
+    remaining = []; absent = []; history = [];
+    save(); renderRoster(); updateStatus();
+    statusEl.textContent = "Sample class loaded — press Pick a name! Replace it with your real list any time.";
+  });
   document.getElementById("resetRound").addEventListener("click", function () {
-    remaining = []; save(); renderRoster(); updateStatus();
+    remaining = []; history = []; save(); renderRoster(); updateStatus();
     statusEl.textContent = "New round - everyone is back in.";
   });
   listEl.addEventListener("input", function () {

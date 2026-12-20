@@ -183,3 +183,45 @@ button.secondary,.btn.secondary,button.warn{box-shadow:0 4px 0 rgba(31,42,68,.15
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media (max-width:900px){.site-header .wrap{flex-wrap:wrap}nav.main{flex-wrap:wrap;white-space:normal;margin-left:0}}
+
+/* ---- v1.1 competitor-gap improvements ---- */
+/* traffic light */
+.traffic{display:flex;gap:10px;justify-content:center;margin:4px 0 2px}
+.traffic .tl{width:26px;height:26px;border-radius:50%;background:#e7dfc8;border:2px solid var(--line);opacity:.45;transition:opacity .3s,background .3s}
+.traffic .tl.red.on{background:#e23b2e;opacity:1;box-shadow:0 0 14px rgba(226,59,46,.55)}
+.traffic .tl.amber.on{background:#f2b705;opacity:1;box-shadow:0 0 14px rgba(242,183,5,.6)}
+.traffic .tl.green.on{background:#2e9e5b;opacity:1;box-shadow:0 0 14px rgba(46,158,91,.55)}
+/* focus visibility for keyboard/clicker users */
+:focus-visible{outline:3px solid rgba(45,156,219,.65);outline-offset:2px;border-radius:6px}
+/* tracing styles */
+.trace-line .start-dot{color:var(--coral);font-size:.55em;vertical-align:super;margin-right:6px}
+.trace-dotted{font-family:"Codystar","Comic Sans MS","Segoe Print",cursive}
+.trace-dashed{font-family:"Comic Sans MS","Segoe Print",cursive;letter-spacing:6px;color:transparent;-webkit-text-stroke:1.6px #7d9dbd}
+.trace-fade{font-family:"Comic Sans MS","Segoe Print",cursive}
+.trace-cursive{font-family:"Segoe Script","Brush Script MT","Comic Sans MS",cursive;font-style:italic}
+/* bingo per-page + sizes */
+.bingo-grid div{font-size:clamp(.85rem,2.2vw,1.05rem)}
+/* certificate themes */
+.cert.theme-mint{border-color:#2e9e5b}.cert.theme-mint .who{color:#1f7a45}
+.cert.theme-coral{border-color:var(--coral)}.cert.theme-coral .who{color:#c24a24}
+.cert.theme-rainbow{border:10px solid transparent;background:linear-gradient(#fffef8,#fffef8) padding-box,linear-gradient(90deg,#e4572e,#f2b705,#2e9e5b,#2d9cdb,#7b5ea7) border-box}
+.cert.theme-rainbow .who{color:var(--grape)}
+.cert-school{font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-size:.95rem}
+.cert-sheet.landscape .cert{padding:52px 40px}
+@media print{
+  .bingo-sheet.per-2{page-break-after:auto;float:left;width:48%;margin:1%;padding:4mm}
+  .bingo-sheet.per-2 .bingo-grid div{min-height:52px}
+  .bingo-sheet.per-4{page-break-after:auto;float:left;width:48%;margin:1%;padding:3mm}
+  .bingo-sheet.per-4 .bingo-grid div{min-height:38px;font-size:.8rem}
+  .bingo-sheet.per-4 h2{font-size:1.1rem;margin-bottom:2px}
+  .cert-sheet.landscape{page:landscape}
+  .cert-sheet.portrait{page:portrait}
+  @page landscape{size:A4 landscape;margin:10mm}
+  @page portrait{size:A4 portrait;margin:12mm}
+}
+@media (max-width:560px){
+  .stage{padding:18px 14px}
+  .controls button{padding:10px 16px}
+  .picked-name{font-size:clamp(2.4rem,13vw,4rem)}
+  .trace-line{font-size:1.9rem}
+}

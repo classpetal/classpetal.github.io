@@ -9,6 +9,26 @@
       .filter(function (s) { return s.length > 0; });
   }
 
+  function dedupeNames(names) {
+    var seen = {}, out = [];
+    (names || []).forEach(function (n) {
+      var key = String(n).trim().toLowerCase();
+      if (key && !seen[key]) { seen[key] = true; out.push(String(n).trim()); }
+    });
+    return out;
+  }
+
+  function duplicateNames(names) {
+    var seen = {}, dups = [];
+    (names || []).forEach(function (n) {
+      var key = String(n).trim().toLowerCase();
+      if (!key) return;
+      if (seen[key] && dups.indexOf(seen[key]) === -1) dups.push(seen[key]);
+      seen[key] = String(n).trim();
+    });
+    return dups;
+  }
+
   function shuffle(arr, rng) {
     var rand = rng || Math.random;
     var a = arr.slice();
@@ -46,12 +66,15 @@
     return groups;
   }
 
-  /* Generate `count` unique 5x5 bingo cards from words (needs >= 24 words for free centre,
-     >= 25 without). Returns array of arrays of 25 cells; centre cell is "FREE" if freeCentre. */
-  function bingoCards(words, count, freeCentre, rng) {
-    var need = freeCentre ? 24 : 25;
-    var unique = [];
-    words.forEach(function (w) { if (unique.indexOf(w) === -1) unique.push(w); });
+  /* Generate `count` unique bingo cards from words.
+     size: 3, 4 or 5 (default 5). Free centre only applies to odd sizes.
+     Returns array of arrays of size*size cells; centre cell is "FREE" if freeCentre. */
+  function bingoCards(words, count, freeCentre, rng, size) {
+    var grid = [3, 4, 5].indexOf(size) !== -1 ? size : 5;
+    var cellsTotal = grid * grid;
+    var useFree = !!freeCentre && grid % 2 === 1;
+    var need = useFree ? cellsTotal - 1 : cellsTotal;
+    var unique = dedupeNames(words);
     if (unique.length < need) return [];
     var cards = [];
     var seen = {};
@@ -59,7 +82,7 @@
     while (cards.length < count && attempts < count * 200 + 200) {
       attempts++;
       var cells = shuffle(unique, rng).slice(0, need);
-      if (freeCentre) cells.splice(12, 0, "FREE");
+      if (useFree) cells.splice(Math.floor(cellsTotal / 2), 0, "FREE");
       var key = cells.join("|");
       if (seen[key]) continue;
       seen[key] = true;
@@ -77,11 +100,14 @@
 
   /* Groups with keep-apart pairs: retry shuffles until no pair shares a group
      (best effort after many attempts). pairs = [[nameA, nameB], ...] */
-  function makeGroupsApart(names, mode, value, pairs, rng) {
+  function makeGroupsApart(names, mode, value, pairs, rng, togetherPairs) {
     var cleanPairs = (pairs || []).filter(function (p) {
       return p && names.indexOf(p[0]) !== -1 && names.indexOf(p[1]) !== -1 && p[0] !== p[1];
     });
-    if (!cleanPairs.length) return makeGroups(names, mode, value, rng);
+    var cleanTogether = (togetherPairs || []).filter(function (p) {
+      return p && names.indexOf(p[0]) !== -1 && names.indexOf(p[1]) !== -1 && p[0] !== p[1];
+    });
+    if (!cleanPairs.length && !cleanTogether.length) return makeGroups(names, mode, value, rng);
     var best = null, bestScore = Infinity;
     for (var attempt = 0; attempt < 300; attempt++) {
       var groups = makeGroups(names, mode, value, rng);
@@ -91,13 +117,20 @@
           if (g.indexOf(p[0]) !== -1 && g.indexOf(p[1]) !== -1) score++;
         });
       });
+      cleanTogether.forEach(function (p) {
+        var together = groups.some(function (g) {
+          return g.indexOf(p[0]) !== -1 && g.indexOf(p[1]) !== -1;
+        });
+        if (!together) score++;
+      });
       if (score < bestScore) { bestScore = score; best = groups; }
       if (score === 0) break;
     }
     return best;
   }
 
-  var api = { parseNames: parseNames, shuffle: shuffle, pickNoRepeat: pickNoRepeat,
+  var api = { parseNames: parseNames, dedupeNames: dedupeNames, duplicateNames: duplicateNames,
+              shuffle: shuffle, pickNoRepeat: pickNoRepeat,
               makeGroups: makeGroups, makeGroupsApart: makeGroupsApart,
               bingoCards: bingoCards, formatTime: formatTime };
 
