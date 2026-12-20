@@ -11,7 +11,7 @@ body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica N
   background:var(--bg);color:var(--ink);line-height:1.6}
 a{color:var(--teal-dark)}
 img,svg{max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 /* header */
 .site-header{background:#fff;border-bottom:3px solid var(--sun);position:sticky;top:0;z-index:50}
 .site-header .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:nowrap;max-width:1280px}
@@ -33,7 +33,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{background:#fdf0d0}
 .badge{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
 .badge b{color:var(--teal-dark)}
 /* tool cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin:30px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:20px;margin:30px 0}
 .tool-card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);
   text-decoration:none;color:var(--ink);display:block;transition:transform .15s ease,border-color .15s ease}
 .tool-card:hover{transform:translateY(-3px);border-color:var(--sun)}
@@ -229,3 +229,10 @@ button.secondary,.btn.secondary,button.warn{box-shadow:0 4px 0 rgba(31,42,68,.15
 .stage:fullscreen>*:first-child{margin-top:auto}.stage:fullscreen>*:last-child{margin-bottom:auto}
 
 .esc-hint{display:none}.stage:fullscreen .esc-hint{display:block;position:fixed;right:16px;bottom:14px;font-size:.8rem;color:#5b6b6a;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:999px;padding:5px 12px;z-index:5}
+
+.nav-drop{position:relative;display:inline-block}
+.nav-drop-btn{font:inherit;font-weight:700;color:var(--ink);background:#fdf0d0;border:none;padding:8px 12px;border-radius:999px;cursor:pointer}
+.nav-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px;grid-template-columns:1fr 1fr;gap:2px 14px;min-width:430px;z-index:60}
+.nav-drop:hover .nav-menu,.nav-drop:focus-within .nav-menu,.nav-drop.open .nav-menu{display:grid}
+.nav-menu a{display:block;padding:7px 10px;border-radius:10px;white-space:nowrap}
+@media (max-width:760px){.nav-menu{min-width:280px;grid-template-columns:1fr;max-height:70vh;overflow:auto}}
