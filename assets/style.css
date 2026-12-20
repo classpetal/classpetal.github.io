@@ -28,7 +28,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{background:#efe9ff}
   radial-gradient(circle at 80% 90%,rgba(245,158,11,.18),transparent 36%)}
 .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.12;margin:.1em 0 .35em;letter-spacing:-1px}
 .hero h1 .hl{color:var(--teal)}
-.hero p.lede{font-size:1.22rem;color:var(--muted);max-width:720px;margin:0 auto 22px}
+.hero p.lede{font-size:1.22rem;color:var(--muted);max-width:1080px;margin:0 auto 22px}
 .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
 .badge{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
 .badge b{color:var(--teal-dark)}
