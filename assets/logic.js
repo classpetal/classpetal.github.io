@@ -101,12 +101,19 @@
   /* Groups with keep-apart pairs: retry shuffles until no pair shares a group
      (best effort after many attempts). pairs = [[nameA, nameB], ...] */
   function makeGroupsApart(names, mode, value, pairs, rng, togetherPairs) {
-    var cleanPairs = (pairs || []).filter(function (p) {
-      return p && names.indexOf(p[0]) !== -1 && names.indexOf(p[1]) !== -1 && p[0] !== p[1];
-    });
-    var cleanTogether = (togetherPairs || []).filter(function (p) {
-      return p && names.indexOf(p[0]) !== -1 && names.indexOf(p[1]) !== -1 && p[0] !== p[1];
-    });
+    /* Pair names match the class list case-insensitively ("ben, dev" works). */
+    var byLower = {};
+    names.forEach(function (n) { byLower[String(n).trim().toLowerCase()] = n; });
+    function clean(list) {
+      return (list || []).map(function (p) {
+        if (!p) return null;
+        var a = byLower[String(p[0]).trim().toLowerCase()];
+        var b = byLower[String(p[1]).trim().toLowerCase()];
+        return a && b && a !== b ? [a, b] : null;
+      }).filter(Boolean);
+    }
+    var cleanPairs = clean(pairs);
+    var cleanTogether = clean(togetherPairs);
     if (!cleanPairs.length && !cleanTogether.length) return makeGroups(names, mode, value, rng);
     var best = null, bestScore = Infinity;
     for (var attempt = 0; attempt < 300; attempt++) {

@@ -38,7 +38,13 @@
       btn.addEventListener("click", function () {
         var n = btn.getAttribute("data-absent");
         var i = absent.indexOf(n);
-        if (i === -1) absent.push(n); else absent.splice(i, 1);
+        if (i === -1) absent.push(n);
+        else {
+          absent.splice(i, 1);
+          /* Back in class mid-round and not picked yet: back in the hat. */
+          if (noRepeatBox.checked && remaining.length &&
+              remaining.indexOf(n) === -1 && history.indexOf(n) === -1) remaining.push(n);
+        }
         remaining = remaining.filter(function (r) { return absent.indexOf(r) === -1; });
         save(); renderRoster(); updateStatus();
       });
