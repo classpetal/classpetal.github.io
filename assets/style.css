@@ -249,3 +249,14 @@ button.secondary,.btn.secondary,button.warn{box-shadow:0 4px 0 rgba(11,30,91,.15
 .hero-logo{display:block;width:min(230px,60vw);height:auto;margin:0 auto 10px}
 .about-logo{display:block;width:min(280px,70vw);height:auto;margin:0 auto 8px}
 .foot-logo{display:block;width:180px;max-width:80%;height:auto;background:#fff;border-radius:16px;padding:10px;margin-bottom:14px}
+
+/* compact footer (Alphard 2026-12-22) */
+.site-footer{padding:28px 0 20px;margin-top:44px}
+.site-footer .cols{grid-template-columns:1.1fr 2.2fr .9fr;gap:32px}
+.site-footer .cols>div:nth-child(2) ul{columns:3;column-gap:24px}
+.site-footer li{margin:3px 0;font-size:.95rem}
+.site-footer h3{margin-bottom:8px;font-size:1rem}
+.site-footer .foot-logo{width:110px;height:auto}
+.foot-note{margin-top:18px;padding-top:12px}
+@media(max-width:900px){.site-footer .cols{grid-template-columns:1fr 1fr}.site-footer .cols>div:nth-child(2) ul{columns:2}}
+@media(max-width:560px){.site-footer .cols{grid-template-columns:1fr}.site-footer .cols>div:nth-child(2) ul{columns:2}}
